@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kỳ Thi Tốt Nghiệp THPT 2026 - Ms Lê Hằng English</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
     <style>
         :root {
@@ -19,7 +19,7 @@
 
         * {
             box-sizing: border-box;
-            font-family: 'Nunito', sans-serif;
+            font-family: 'Quicksand', sans-serif;
         }
 
         body {
@@ -54,7 +54,7 @@
         /* Top Control Bar */
         .top-bar {
             background: rgba(255, 255, 255, 0.95);
-            padding: 10px 25px;
+            padding: 8px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -65,14 +65,14 @@
 
         .header-info h1 {
             margin: 0;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 800;
             color: var(--primary-color);
         }
 
         .header-info p {
             margin: 2px 0 0 0;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: #636E72;
         }
@@ -80,16 +80,17 @@
         .timer-zone {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .timer-btn {
             background: var(--primary-color);
             color: white;
             border: none;
-            padding: 8px 16px;
-            border-radius: 12px;
+            padding: 6px 14px;
+            border-radius: 10px;
             font-weight: 700;
+            font-size: 0.85rem;
             cursor: pointer;
             box-shadow: 0 4px 0 #6C3FB8;
             transition: all 0.1s ease;
@@ -101,44 +102,44 @@
         }
 
         .clock-display {
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             font-weight: 800;
             background: #DFE6E9;
-            padding: 6px 14px;
-            border-radius: 12px;
+            padding: 5px 12px;
+            border-radius: 10px;
             color: #2D3436;
-            min-width: 80px;
+            min-width: 70px;
             text-align: center;
         }
 
-        /* Workspace Layout - Split Screen */
+        /* Split Screen Workspace */
         .workspace {
             display: flex;
             flex: 1;
             overflow: hidden;
             position: relative;
             z-index: 10;
-            padding: 15px;
-            gap: 15px;
+            padding: 12px;
+            gap: 12px;
         }
 
         .panel {
             flex: 1;
-            background: rgba(255, 255, 255, 0.92);
-            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 18px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
             box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-            border: 4px solid white;
+            border: 3px solid white;
         }
 
         .panel-title {
             background: var(--primary-color);
             color: white;
-            padding: 12px 20px;
+            padding: 10px 18px;
             font-weight: 800;
-            font-size: 1.1rem;
+            font-size: 1rem;
             margin: 0;
             display: flex;
             justify-content: space-between;
@@ -146,30 +147,36 @@
         }
 
         .panel-content {
-            padding: 25px;
+            padding: 20px;
             overflow-y: auto;
             flex: 1;
             scroll-behavior: smooth;
         }
 
-        /* Reading Elements */
+        /* Passages */
         .passage-section {
             background: #F8F9FA;
             border-radius: 15px;
-            padding: 18px;
+            padding: 16px;
             margin-bottom: 20px;
             border-left: 5px solid var(--accent-color);
-            line-height: 1.65;
-            font-size: 1.05rem;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .passage-section h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.1rem;
         }
 
         .translation-box {
             display: none;
             background: #E8F8F5;
             border-radius: 10px;
-            padding: 15px;
-            margin-top: 12px;
-            font-size: 0.98rem;
+            padding: 14px;
+            margin-top: 10px;
+            font-size: 0.95rem;
             color: #0E6251;
             border-left: 3px dashed var(--accent-color);
             animation: slideDown 0.3s ease;
@@ -179,12 +186,12 @@
             background: white;
             border: 2px solid var(--accent-color);
             color: var(--accent-color);
-            padding: 6px 12px;
+            padding: 5px 10px;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 0.85rem;
-            margin-top: 8px;
+            font-size: 0.8rem;
+            margin-top: 5px;
             transition: all 0.2s;
         }
 
@@ -199,16 +206,16 @@
             border-collapse: collapse;
             margin-top: 15px;
             background: white;
-            border-radius: 12px;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
         }
 
         .glossary-table th, .glossary-table td {
-            padding: 10px 12px;
+            padding: 8px 10px;
             text-align: left;
             border-bottom: 1px solid #EFEFEF;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         .glossary-table th {
@@ -217,40 +224,43 @@
             font-weight: 700;
         }
 
-        /* Exercises Card Elements */
+        /* Exercise Cards */
         .question-card {
             background: white;
-            border-radius: 18px;
-            padding: 20px;
-            margin-bottom: 25px;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 20px;
             border: 2px solid #E0E0E0;
-            box-shadow: 0 6px 0 #E0E0E0;
+            box-shadow: 0 5px 0 #E0E0E0;
             transition: all 0.2s;
         }
 
         .question-header {
             font-weight: 700;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
+            font-size: 1rem;
+            margin-bottom: 12px;
             color: #2D3436;
+            line-height: 1.5;
         }
 
         .options-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .option-item {
             background: #FFFFFF;
             border: 2px solid #E2E8F0;
-            padding: 12px 18px;
-            border-radius: 15px;
+            padding: 10px 16px;
+            border-radius: 12px;
             font-weight: 600;
+            font-size: 0.95rem;
             cursor: pointer;
             box-shadow: 0 4px 0 #E2E8F0;
             transition: transform 0.1s, background-color 0.2s;
             text-align: left;
+            width: 100%;
         }
 
         .option-item:hover {
@@ -275,38 +285,18 @@
 
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-6px); }
-            40%, 80% { transform: translateX(6px); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
         }
 
-        /* Gap-Fill & Binary Elements */
-        .binary-placeholder {
-            display: inline-block;
-            background: #DFE6E9;
-            padding: 2px 12px;
-            border-radius: 6px;
-            font-weight: 800;
-            color: var(--primary-color);
-            cursor: pointer;
-            border-bottom: 3px solid #B2BEC3;
-            margin: 0 4px;
-        }
-
-        .binary-placeholder.revealed {
-            background: #E8F8F5;
-            color: var(--correct-color);
-            border-bottom-color: var(--correct-color);
-        }
-
-        /* Explanation Box */
         .explanation-box {
             display: none;
-            margin-top: 15px;
-            padding: 15px;
+            margin-top: 12px;
+            padding: 12px;
             background: #F0F3F4;
-            border-radius: 12px;
+            border-radius: 10px;
             border-left: 5px solid var(--primary-color);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             line-height: 1.5;
             animation: fadeIn 0.4s ease;
         }
@@ -314,12 +304,12 @@
         .exp-title {
             font-weight: 800;
             color: var(--primary-color);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         /* Submit Area */
         .submit-container {
-            padding: 20px 0;
+            padding: 15px 0;
             text-align: center;
         }
 
@@ -327,26 +317,26 @@
             background: #FF7675;
             color: white;
             border: none;
-            padding: 15px 45px;
+            padding: 12px 40px;
             border-radius: 50px;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 6px 0 #D63031;
+            box-shadow: 0 5px 0 #D63031;
             transition: all 0.1s;
         }
 
         .btn-submit-main:active {
-            transform: translateY(6px);
+            transform: translateY(5px);
             box-shadow: 0 0px 0 #D63031;
         }
 
-        /* Modal Kết quả */
+        /* Modal */
         .modal-overlay {
             display: none;
             position: fixed;
             top:0; left:0; width:100%; height:100%;
-            background: rgba(0,0,0,0.75);
+            background: rgba(0,0,0,0.7);
             z-index: 1000;
             justify-content: center;
             align-items: center;
@@ -354,9 +344,9 @@
 
         .modal-card {
             background: white;
-            padding: 35px;
-            border-radius: 25px;
-            max-width: 500px;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 480px;
             width: 90%;
             text-align: center;
             box-shadow: 0 20px 40px rgba(0,0,0,0.2);
@@ -364,25 +354,25 @@
         }
 
         .score-num {
-            font-size: 3.5rem;
+            font-size: 3rem;
             font-weight: 900;
             color: var(--primary-color);
-            margin: 15px 0;
+            margin: 10px 0;
         }
 
         .praise-text {
-            font-size: 1.15rem;
+            font-size: 1.05rem;
             font-weight: 700;
             color: #2D3436;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .modal-close-btn {
             background: var(--accent-color);
             color: white;
             border: none;
-            padding: 10px 25px;
-            border-radius: 12px;
+            padding: 10px 20px;
+            border-radius: 10px;
             font-weight: 700;
             cursor: pointer;
         }
@@ -394,11 +384,10 @@
 </head>
 <body>
 
-    <!-- Top Control Bar -->
     <div class="top-bar">
         <div class="header-info">
-            <h1>KỲ THI TỐT NGHIỆP THPT NĂM 2026</h1>
-            <p>Môn thi: TIẾNG ANH | Đề chính thức - Mã đề: 1127 | Giáo viên tạo: Ms Lê Hằng English ✨</p>
+            <h1>KỲ THI TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG NĂM 2026</h1>
+            <p>Môn thi: TIẾNG ANH | Mã đề: 1127 | Giáo viên tạo: Ms Lê Hằng English ✨</p>
         </div>
         <div class="timer-zone">
             <button class="timer-btn" id="timer-toggle-btn" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ LÀM BÀI</button>
@@ -406,22 +395,18 @@
         </div>
     </div>
 
-    <!-- Main Workspace Shared Split Screen -->
     <div class="workspace">
         
-        <!-- CỘT BÊN TRÁI: ĐỀ BÀI VÀ CÁC BÀI ĐỌC (TOÀN VẸN 100%) -->
         <div class="panel">
-            <div class="panel-title">📚 TÀI LIỆU ĐỌC & ĐỀ BÀI GỐC <span>(Cuộn độc lập)</span></div>
+            <div class="panel-title">📚 TÀI LIỆU VĂN BẢN GỐC ĐỀ THI <span>(Cuộn độc lập)</span></div>
             <div class="panel-content">
                 
-                <div style="background: #FFF; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #DDD; font-size: 0.9rem;">
-                    <strong>Họ và tên thí sinh:</strong> ............................................................<br>
-                    <strong>Số báo danh:</strong> ............................................................<br>
-                    <strong>Thời gian quy định:</strong> 50 phút (Bài luyện tập nhanh thiết lập: 10 phút)
+                <div style="background: #FFF; padding: 12px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #DDD; font-size: 0.85rem;">
+                    <strong>Họ, tên thí sinh:</strong> ............................................................<br>
+                    <strong>Số báo danh:</strong> ............................................................
                 </div>
 
-                <!-- BÀI ĐỌC 1: QUẢNG CÁO -->
-                <div class="passage-section" id="p1">
+                <div class="passage-section">
                     <h3>SUMMER PART-TIME JOBS FOR UNDERGRADUATES</h3>
                     <p>Techworld Magazine is delighted to announce two IT assistant vacancies up for (1) ______ this summer. The better understanding of STEM you have, (2) ______ likely you are to be selected! Successful applicants will get plenty of hands-on experience, good pay, and access to the local STEM community.</p>
                     <p>(3) ______, we offer flexible working hours and remote options for those living far away. On top of that, (4) ______ position requires previous experience as new recruits are provided with in-service training sessions.</p>
@@ -430,14 +415,13 @@
                     
                     <button class="toggle-trans-btn" onclick="toggleTranslation('trans-1')">Mở dịch đoạn này 🌟</button>
                     <div class="translation-box" id="trans-1">
-                        <strong>BẢN DỊCH CHI TIẾT:</strong><br>
+                        <strong>BẢN DỊCH TIẾNG VIỆT ĐẦY ĐỦ:</strong><br>
                         Techworld Magazine vui mừng thông báo về hai vị trí trợ lý CNTT đang có sẵn để ứng tuyển vào mùa hè này. Bạn càng có hiểu biết tốt về STEM, bạn càng có nhiều khả năng được chọn! Những ứng viên thành công sẽ nhận được nhiều kinh nghiệm thực tế, mức lương tốt và quyền tiếp cận cộng đồng STEM tại địa phương.<br>
                         Ngoài ra, chúng tôi cung cấp giờ làm việc linh hoạt và các lựa chọn làm việc từ xa cho những người sống ở xa. Trên hết, không có vị trí nào yêu cầu kinh nghiệm trước đó vì những người mới tuyển dụng đều được cung cấp các buổi đào tạo tại chỗ.<br>
                         Hồ sơ ứng tuyển nên được nộp cho chúng tôi tại info@techworldmagazine.com trước ngày 30 tháng 6.<br>
                         Chưa từng có một cơ hội vàng nào để khởi đầu sự nghiệp của bạn trong ngành STEM như vậy. Đừng để cơ hội này tuột khỏi tầm tay bạn – hãy ứng tuyển ngay hôm nay!
                     </div>
 
-                    <h4>Glossary (Bảng từ vựng Bài 1)</h4>
                     <table class="glossary-table">
                         <thead><tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr></thead>
                         <tbody>
@@ -446,17 +430,16 @@
                             <tr><td>Vacancy</td><td>n</td><td>Vị trí công việc còn trống</td></tr>
                             <tr><td>Hands-on</td><td>adj</td><td>Thực tế, thực hành trực tiếp</td></tr>
                             <tr><td>Remote</td><td>adj</td><td>Từ xa, cách biệt</td></tr>
-                            <tr><td>Recruit</td><td>n</td><td>Lính mới, nhân viên mới tuyển dụng</td></tr>
-                            <tr><td>In-service</td><td>adj</td><td>Đang tại chức, vừa làm vừa học / tại chỗ</td></tr>
-                            <tr><td>Submit</td><td>v</td><td>Nộp, trình duyệt</td></tr>
-                            <tr><td>Kick-start</td><td>v</td><td>Khởi động nhanh, thúc đẩy bắt đầu</td></tr>
-                            <tr><td>Opportunity</td><td>n</td><td>Cơ hội, thời cơ</td></tr>
+                            <tr><td>Recruit</td><td>n</td><td>Nhân viên mới tuyển dụng</td></tr>
+                            <tr><td>In-service</td><td>adj</td><td>Tại chức, vừa làm vừa học tại chỗ</td></tr>
+                            <tr><td>Submit</td><td>v</td><td>Nộp hồ sơ</td></tr>
+                            <tr><td>Kick-start</td><td>v</td><td>Khởi động nhanh, thúc đẩy</td></tr>
+                            <tr><td>Opportunity</td><td>n</td><td>Cơ hội</td></tr>
                         </tbody>
                     </table>
                 </div>
 
-                <!-- BÀI ĐỌC 2: PSYCHOLOGY OF MONEY -->
-                <div class="passage-section" id="p2">
+                <div class="passage-section">
                     <h3>MONEY IRONIES (Psychology of Money)</h3>
                     <p>Money has many ironies, and here is an important one: wealth is what you do not see. On spotting a Ferrari driving around, (7) ______. In reality, however, many drivers of expensive cars turn out to be only mediocre successes who spend a huge percentage of their paycheck on a vehicle. Someone driving a hundred-thousand-dollar car might indeed be wealthy. Yet the only firm data point you have about their wealth is that they have a hundred thousand dollars less than they did before they bought the car or a hundred thousand dollars more in debt. (8) ______.</p>
                     <p>We tend to judge wealth by what we see (9) ______. We cannot peer into people’s bank accounts or brokerage statements, so we rely on outward appearances to gauge financial success: cars, houses, photographs on social media. Modern capitalism has turned helping people fake it until they make it into a cherished industry. (10) ______. Wealth hides in the nice car not purchased, the diamonds left in the shop and the first-class upgrade declined. Wealth is the financial assets that have not yet been converted into the stuff you see.</p>
@@ -464,67 +447,63 @@
                     
                     <button class="toggle-trans-btn" onclick="toggleTranslation('trans-2')">Mở dịch đoạn này 🌟</button>
                     <div class="translation-box" id="trans-2">
-                        <strong>BẢN DỊCH CHI TIẾT:</strong><br>
-                        Tiền bạc có nhiều điều trớ trêu, và đây là một điều quan trọng: sự giàu có (wealth) chính là những gì bạn không nhìn thấy. Khi bắt gặp một chiếc Ferrari chạy vòng quanh, bạn có thể cho rằng chủ nhân của chiếc xe đó chắc chắn phải giàu có. Tuy nhiên, trong thực tế, nhiều người lái xe đắt tiền hóa ra chỉ là những người thành công ở mức trung bình, những người đã chi một tỷ lệ rất lớn trong tiền lương của họ cho một phương tiện giao thông. Ai đó lái một chiếc xe trị giá một trăm nghìn đô la thực sự có thể giàu có. Thế nhưng, điểm dữ liệu chắc chắn duy nhất bạn có về sự giàu có của họ là họ có ít hơn một trăm nghìn đô la so với trước khi họ mua xe hoặc gánh thêm một trăm nghìn đô la tiền nợ. Đó là tất cả những gì bạn biết về họ.<br>
+                        <strong>BẢN DỊCH TIẾNG VIỆT ĐẦY ĐỦ:</strong><br>
+                        Tiền bạc có nhiều điều trớ trêu, và đây là một điều quan trọng: sự giàu có chính là những gì bạn không nhìn thấy. Khi bắt gặp một chiếc Ferrari chạy vòng quanh, bạn có thể cho rằng chủ nhân của chiếc xe đó chắc chắn phải giàu có. Tuy nhiên, trong thực tế, nhiều người lái xe đắt tiền hóa ra chỉ là những người thành công ở mức trung bình, những người đã chi một tỷ lệ rất lớn trong tiền lương của họ cho một phương tiện. Ai đó lái một chiếc xe trị giá một trăm nghìn đô la thực sự có thể giàu có. Thế nhưng, điểm dữ liệu chắc chắn duy nhất bạn có về sự giàu có của họ là họ có ít hơn một trăm nghìn đô la so với trước khi họ mua xe hoặc gánh thêm một trăm nghìn đô la tiền nợ. Đó là tất cả những gì bạn biết về họ.<br>
                         Chúng ta có xu hướng đánh giá sự giàu có bằng những gì chúng ta nhìn thấy bởi vì các manh mối bên ngoài là thông tin duy nhất chúng ta có để làm việc cùng. Chúng ta không thể nhìn thấu vào tài khoản ngân hàng hoặc báo cáo môi giới của mọi người, vì vậy chúng ta dựa vào vẻ bề ngoài để đánh giá thành công tài chính: xe hơi, nhà cửa, hình ảnh trên mạng xã hội. Chủ nghĩa tư bản hiện đại đã biến việc giúp mọi người "giả vờ cho đến khi làm được thật" thành một ngành công nghiệp được yêu thích. Tuy nhiên, sự thật vẫn là sự giàu có đích thực luôn giữ bí mật về sự tồn tại của nó. Sự giàu có ẩn giấu trong chiếc xe đẹp không được mua, những viên kim cương còn lại trong cửa hàng và việc từ chối nâng cấp lên khoang hạng nhất. Sự giàu có là những tài sản tài chính chưa được chuyển đổi thành những thứ bạn nhìn thấy.<br>
                         Vì vậy, chúng ta nên cẩn thận phân biệt giữa việc giàu có (wealthy) và việc nhiều tiền (rich). Nó không chỉ đơn thuần là ngữ nghĩa; không biết sự khác biệt là nguồn gốc của vô số quyết định sai lầm về tiền bạc.
                     </div>
 
-                    <h4>Glossary (Bảng từ vựng Bài 2)</h4>
                     <table class="glossary-table">
                         <thead><tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr></thead>
                         <tbody>
                             <tr><td>Irony</td><td>n</td><td>Sự trớ trêu, nghịch lý</td></tr>
-                            <tr><td>Mediocre</td><td>adj</td><td>Tầm thường, trung bình khá</td></tr>
-                            <tr><td>Brokerage</td><td>n</td><td>Sự môi giới / công ty chứng khoán</td></tr>
+                            <tr><td>Mediocre</td><td>adj</td><td>Tầm thường, trung bình</td></tr>
+                            <tr><td>Peer into</td><td>v</td><td>Nhìn thấu, dòm ngó vào</td></tr>
+                            <tr><td>Brokerage</td><td>n</td><td>Sự môi giới chứng khoán</td></tr>
                             <tr><td>Gauge</td><td>v</td><td>Đo lường, đánh giá</td></tr>
                             <tr><td>Capitalism</td><td>n</td><td>Chủ nghĩa tư bản</td></tr>
-                            <tr><td>Cherished</td><td>adj</td><td>Được yêu mến, trân trọng</td></tr>
-                            <tr><td>Asset</td><td>n</td><td>Tài sản</td></tr>
-                            <tr><td>Convert</td><td>v</td><td>Chuyển đổi</td></tr>
+                            <tr><td>Cherished</td><td>adj</td><td>Được yêu mến, trân quý</td></tr>
+                            <tr><td>Asset</td><td>n</td><td>Tài sản tài chính</td></tr>
                             <tr><td>Semantics</td><td>n</td><td>Ngữ nghĩa học</td></tr>
                             <tr><td>Countless</td><td>adj</td><td>Vô số, không đếm xuể</td></tr>
                         </tbody>
                     </table>
                 </div>
 
-                <!-- BÀI ĐỌC 3: TEXTBOOKS & NOTE-TAKING -->
-                <div class="passage-section" id="p3">
-                    <h3>ACADEMIC NOTE-TAKING (Paragraphs 1 - 4)</h3>
+                <div class="passage-section">
+                    <h3>ACADEMIC NOTE-TAKING</h3>
                     <p><strong>[Paragraph 1]</strong> For decades, students have been convinced that academic success is largely dependent upon meticulous notetaking. What has changed in recent years is not the importance of the practice but the tools used to perform it. The keyboard has subtly supplanted the pen, and with it, the nature of how information is recorded during a lecture has shifted unbeknownst to students.</p>
-                    <p><strong>[Paragraph 2]</strong> Researchers in cognitive psychology have begun to examine what this change has cost learners. In a series of comparative studies, students taking notes by hand consistently outperformed <span style="text-decoration: underline;">those</span> using laptops on questions that demanded conceptual understanding, even when both groups had access to the same material. <u>The reason, according to the researchers, lies less in the technology itself than in what each method asks of the brain.</u> Typing rewards speed; handwriting forces selection.</p>
-                    <p><strong>[Paragraph 3]</strong> The act of writing by hand is slower, and that slowness appears to be its hidden virtue. Unable to capture every word, students are obliged to listen, decide what matters and condense ideas into their own phrasing. This continuous filtering, referred to as encoding by psychologists, turns out to be <span style="text-decoration: underline;">instrumental</span> in aiding long-term recall. One lecturer summarised the striking contrast after reviewing her students’ work: the laptops, she said, had produced transcripts, while the notebooks had produced understanding.</p>
-                    <p><strong>[Paragraph 4]</strong> It would be misleading, of course, to claim that handwriting is inherently superior or that all keyboards undermine learning. Hard-working typists can summarise, while <span style="text-decoration: underline;">indolent</span> writers can drift. What the research highlights is not a conclusion on devices but a question about effort: which tool, in a given context, asks more of the learner. As a ban on students’ use of laptops in classrooms remains a bone of contention among tertiary institutions, the deeper challenge may be helping students recognise that what feels easier in the moment is not always what serves them best afterwards.</p>
+                    <p><strong>[Paragraph 2]</strong> Researchers in cognitive psychology have begun to examine what this change has cost learners. In a series of comparative studies, students taking notes by hand consistently outperformed <strong>those</strong> using laptops on questions that demanded conceptual understanding, even when both groups had access to the same material. <u>The reason, according to the researchers, lies less in the technology itself than in what each method asks of the brain.</u> Typing rewards speed; handwriting forces selection.</p>
+                    <p><strong>[Paragraph 3]</strong> The act of writing by hand is slower, and that slowness appears to be its hidden virtue. Unable to capture every word, students are obliged to listen, decide what matters and condense ideas into their own phrasing. This continuous filtering, referred to as encoding by psychologists, turns out to be <strong>instrumental</strong> in aiding long-term recall. One lecturer summarised the striking contrast after reviewing her students’ work: the laptops, she said, had produced transcripts, while the notebooks had produced understanding.</p>
+                    <p><strong>[Paragraph 4]</strong> It would be misleading, of course, to claim that handwriting is inherently superior or that all keyboards undermine learning. Hard-working typists can summarise, while <strong>indolent</strong> writers can drift. What the research highlights is not a conclusion on devices but a question about effort: which tool, in a given context, asks more of the learner. As a ban on students’ use of laptops in classrooms remains a bone of contention among tertiary institutions, the deeper challenge may be helping students recognise that what feels easier in the moment is not always what serves them best afterwards.</p>
                     
                     <button class="toggle-trans-btn" onclick="toggleTranslation('trans-3')">Mở dịch đoạn này 🌟</button>
                     <div class="translation-box" id="trans-3">
-                        <strong>BẢN DỊCH CHI TIẾT:</strong><br>
-                        <strong>[Đoạn 1]</strong> Trong nhiều thập kỷ, học sinh luôn tin rằng thành công trong học tập phần lớn phụ thuộc vào việc ghi chép tỉ mỉ. Điều thay đổi trong những năm gần đây không phải là tầm quan trọng của việc này mà là những công cụ được sử dụng để thực hiện nó. Bàn phím đã âm thầm thay thế cây bút, và cùng với nó, bản chất của cách thức thông tin được ghi lại trong bài giảng đã thay đổi mà học sinh không hề hay biết.<br>
-                        <strong>[Đoạn 2]</strong> Các nhà nghiên cứu tâm lý học nhận thức đã bắt đầu kiểm tra xem sự thay đổi này làm học sinh phải trả giá những gì. Trong một loạt các nghiên cứu so sánh, những học sinh ghi chép bằng tay liên tục đạt kết quả tốt hơn những người sử dụng máy tính xách tay trong các câu hỏi đòi hỏi sự hiểu biết về mặt khái niệm, ngay cả khi cả hai nhóm đều được tiếp cận với cùng một tài liệu. Lý do, theo các nhà nghiên cứu, nằm ở việc mỗi phương pháp yêu cầu bộ não làm việc như thế nào chứ không phải ở bản thân công nghệ. Đánh máy mang lại tốc độ; viết tay buộc phải có sự lựa chọn.<br>
-                        <strong>[Đoạn 3]</strong> Hành động viết tay chậm hơn, và sự chậm trễ đó dường như lại là ưu điểm tiềm ẩn của nó. Không thể ghi lại từng từ, học sinh buộc phải lắng nghe, quyết định điều gì là quan trọng và tóm tắt các ý tưởng theo cách diễn đạt của riêng mình. Quá trình lọc liên tục này, được các nhà tâm lý học gọi là mã hóa (encoding), hóa ra lại là công cụ đắc lực giúp ghi nhớ lâu dài. Một giảng viên đã tóm tắt sự tương phản nổi bật này sau khi xem xét bài làm của sinh viên: cô nói, máy tính xách tay đã tạo ra các bản chép lời (bản sao chép thô), trong khi sổ ghi chép tạo ra sự hiểu biết.<br>
-                        <strong>[Đoạn 4]</strong> Tất nhiên, sẽ là sai lầm nếu khẳng định rằng viết tay vốn dĩ vượt trội hoặc tất cả các bàn phím đều hủy hoại việc học. Những người đánh máy chăm chỉ có thể tóm tắt, trong khi những người viết lười biếng có thể để tâm trí trôi dạt. Điều mà nghiên cứu nhấn mạnh không phải là kết luận về các thiết bị mà là câu hỏi về sự nỗ lực: công cụ nào, trong một bối cảnh nhất định, yêu cầu người học nhiều hơn. Khi việc cấm sinh viên sử dụng máy tính xách tay trong lớp học vẫn là một vấn đề gây tranh cãi giữa các cơ sở giáo dục đại học, thách thức sâu xa hơn có thể là giúp sinh viên nhận ra rằng những gì cảm thấy dễ dàng hơn vào lúc này không phải lúc nào cũng là những gì phục vụ họ tốt nhất sau đó.
+                        <strong>BẢN DỊCH TIẾNG VIỆT ĐẦY ĐỦ:</strong><br>
+                        [Đoạn 1] Trong nhiều thập kỷ, học sinh luôn tin rằng thành công trong học tập phần lớn phụ thuộc vào việc ghi chép tỉ mỉ. Điều thay đổi trong những năm gần đây không phải là tầm quan trọng của việc này mà là những công cụ được sử dụng để thực hiện nó. Bàn phím đã âm thầm thay thế cây bút, và cùng với nó, bản chất của cách thức thông tin được ghi lại trong bài giảng đã thay đổi mà học sinh không hề hay biết.<br>
+                        [Đoạn 2] Các nhà nghiên cứu tâm lý học nhận thức đã bắt đầu kiểm tra xem sự thay đổi này làm học sinh phải trả giá những gì. Trong một loạt các nghiên cứu so sánh, những học sinh ghi chép bằng tay liên tục đạt kết quả tốt hơn những người sử dụng máy tính xách tay trong các câu hỏi đòi hỏi sự hiểu biết về mặt khái niệm, ngay cả khi cả hai nhóm đều được tiếp cận với cùng một tài liệu. Lý do, theo các nhà nghiên cứu, nằm ở việc mỗi phương pháp yêu cầu bộ não làm việc như thế nào chứ không phải ở bản thân công nghệ. Đánh máy mang lại tốc độ; viết tay buộc phải có sự lựa chọn.<br>
+                        [Đoạn 3] Hành động viết tay chậm hơn, và sự chậm trễ đó dường như lại là ưu điểm tiềm ẩn của nó. Không thể ghi lại từng từ, học sinh buộc phải lắng nghe, quyết định điều gì là quan trọng và tóm tắt các ý tưởng theo cách diễn đạt của riêng mình. Quá trình lọc liên tục này, được các nhà tâm lý học gọi là mã hóa, hóa ra lại là công cụ đắc lực giúp ghi nhớ lâu dài. Một giảng viên đã tóm tắt sự tương phản nổi bật này sau khi xem xét bài làm của sinh viên: cô nói, máy tính xách tay đã tạo ra các bản chép lời, trong khi sổ ghi chép tạo ra sự hiểu biết.<br>
+                        [Đoạn 4] Tất nhiên, sẽ là sai lầm nếu khẳng định rằng viết tay vốn dĩ vượt trội hoặc tất cả các bàn phím đều hủy hoại việc học. Những người đánh máy chăm chỉ có thể tóm tắt, trong khi những người viết lười biếng có thể để tâm trí trôi dạt. Điều mà nghiên cứu nhấn mạnh không phải là kết luận về các thiết bị mà là câu hỏi về sự nỗ lực: công cụ nào, trong một bối cảnh nhất định, yêu cầu người học nhiều hơn. Khi việc cấm sinh viên sử dụng máy tính xách tay trong lớp học vẫn là một vấn đề gây tranh cãi giữa các cơ sở giáo dục đại học, thách thức sâu xa hơn có thể là giúp sinh viên nhận ra rằng những gì cảm thấy dễ dàng hơn vào lúc này không phải lúc nào cũng là những gì phục vụ họ tốt nhất sau đó.
                     </div>
 
-                    <h4>Glossary (Bảng từ vựng Bài 3)</h4>
                     <table class="glossary-table">
                         <thead><tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr></thead>
                         <tbody>
-                            <tr><td>Meticulous</td><td>adj</td><td>Tỉ mỉ, trau chuốt, kỹ càng</td></tr>
-                            <tr><td>Supplant</td><td>v</td><td>Thay thế, hất cẳng</td></tr>
-                            <tr><td>Unbeknownst</td><td>adv</td><td>Mà không được biết bởi ai đó</td></tr>
-                            <tr><td>Cognitive</td><td>adj</td><td>Thuộc về nhận thức</td></tr>
+                            <tr><td>Meticulous</td><td>adj</td><td>Tỉ mỉ, cẩn thận từng li từng tí</td></tr>
+                            <tr><td>Supplant</td><td>v</td><td>Thay thế, thế chỗ</td></tr>
+                            <tr><td>Unbeknownst</td><td>adv</td><td>Mà không hề hay biết</td></tr>
+                            <tr><td>Cognitive</td><td>adj</td><td>Liên quan đến nhận thức</td></tr>
                             <tr><td>Outperform</td><td>v</td><td>Làm tốt hơn, vượt trội hơn</td></tr>
-                            <tr><td>Virtue</td><td>n</td><td>Đức hạnh / ưu điểm, tác dụng tốt</td></tr>
-                            <tr><td>Instrumental</td><td>adj</td><td>Đóng vai trò quan trọng, là công cụ đắc lực</td></tr>
-                            <tr><td>Indolent</td><td>adj</td><td>Lười biếng, biếng nhác</td></tr>
-                            <tr><td>Bone of contention</td><td>idiom</td><td>Vấn đề tranh chấp, mối bất hòa</td></tr>
-                            <tr><td>Tertiary</td><td>adj</td><td>Bậc đại học, cấp thứ ba</td></tr>
+                            <tr><td>Virtue</td><td>n</td><td>Ưu điểm, đức tính tốt</td></tr>
+                            <tr><td>Instrumental</td><td>adj</td><td>Quan trọng, là công cụ đắc lực</td></tr>
+                            <tr><td>Indolent</td><td>adj</td><td>Lười biếng, nhác làm</td></tr>
+                            <tr><td>Bone of contention</td><td>idiom</td><td>Vấn đề gây tranh cãi nảy lửa</td></tr>
+                            <tr><td>Tertiary</td><td>adj</td><td>Bậc đại học, cao đẳng</td></tr>
                         </tbody>
                     </table>
                 </div>
 
-                <!-- BÀI ĐỌC 4: ENVIRONMENTAL SERVICES -->
-                <div class="passage-section" id="p4">
+                <div class="passage-section">
                     <h3>ENVIRONMENTAL SERVICES AND OPPORTUNITY COSTS</h3>
                     <p>Environmental services, even when they arise without any human labour, are by no means cost-free. Every cost should be understood in terms of opportunity cost. For environmental services, the opportunity cost amounts to the net gain relinquished because the resources are no longer available for their second-best application. Whenever a resource has alternative uses, it cannot legitimately be deemed free.</p>
                     <p>For instance, a section of river might serve as a site used for either white-water canoeing or hydroelectric generation. Constructing a dam to produce electricity would flood the rapids, so this makes white-water canoeing here out of the question. The opportunity cost of preserving the river for canoeing equals the net benefit of the electricity that would otherwise have been produced, once the expenses of generation and distribution have been subtracted. By the same token, the opportunity cost of erecting the dam involves everything the river in its natural state would have provided – leisure activities, wildlife, scenic beauty, and whatever worth future generations might attach to experiencing the rapids.</p>
@@ -533,33 +512,31 @@
                     
                     <button class="toggle-trans-btn" onclick="toggleTranslation('trans-4')">Mở dịch đoạn này 🌟</button>
                     <div class="translation-box" id="trans-4">
-                        <strong>BẢN DỊCH CHI TIẾT:</strong><br>
+                        <strong>BẢN DỊCH TIẾNG VIỆT ĐẦY ĐỦ:</strong><br>
                         Các dịch vụ môi trường, ngay cả khi chúng xuất hiện mà không có bất kỳ lao động nào của con người, hoàn toàn không phải là không tốn chi phí. Mọi chi phí nên được hiểu theo nghĩa chi phí cơ hội. Đối với các dịch vụ môi trường, chi phí cơ hội tương đương với lợi ích ròng bị từ bỏ vì các nguồn tài nguyên không còn sẵn có cho ứng dụng tốt thứ hai của chúng. Bất cứ khi nào một nguồn tài nguyên có các mục đích sử dụng thay thế, nó không thể được coi là miễn phí một cách hợp pháp.<br>
                         Ví dụ, một đoạn sông có thể đóng vai trò là địa điểm được sử dụng cho môn chèo thuyền vượt thác hoặc phát điện thủy điện. Việc xây dựng một con đập để sản xuất điện sẽ làm ngập các dòng thác, vì vậy điều này khiến việc chèo thuyền vượt thác ở đây là không thể. Chi phí cơ hội của việc bảo tồn dòng sông cho việc chèo thuyền bằng lợi ích ròng của lượng điện đáng lẽ đã được sản xuất, sau khi trừ đi các chi phí phát điện và phân phối. Tương tự như vậy, chi phí cơ hội của việc xây dựng con đập bao gồm tất cả những gì dòng sông ở trạng thái tự nhiên đã cung cấp – các hoạt động giải trí, động vật hoang dã, cảnh đẹp thiên nhiên và bất kỳ giá trị nào mà các thế hệ tương lai có thể gắn liền với việc trải nghiệm các dòng thác.<br>
                         Sự hiểu biết này mang lại trọng lượng đáng kể cho việc lập kế hoạch phát triển. Nhiều quyết định ban đầu có vẻ là những bước đi không tốn chi phí để ủng hộ tăng trưởng, khi được xem xét kỹ lưỡng, lại hóa ra là chống lại một thứ khác. Việc phát quang một khu rừng để nhường chỗ cho cây trồng khó có thể không có chi phí; nó được trả giá bằng những tổn thất trong việc lưu trữ carbon, đa dạng sinh học và tất cả các chức năng mà khu rừng từng thực hiện mà không ai chú ý. Việc chuyển hướng một dòng sông để tưới tiêu có giá của nó – cụ thể là bất cứ điều gì dòng sông đang làm trước khi dòng chảy của nó bị thay đổi. Thậm chí việc để yên một dải đất cũng phải trả giá, vì những khoản thu nhập mà việc khai thác thâm canh có thể mang lại cũng bị hy sinh tương tự.<br>
                         Từ góc độ này, phát triển kinh tế không bao giờ có thể quy giản về việc liệu một dự án có mang lại lợi nhuận tích cực hay không. Thay vào đó, điều phải hỏi là liệu lợi nhuận đó có lớn hơn giá trị của những sự hy sinh hay không. Các chính sách xem xét điều này – bằng cách định giá các dịch vụ môi trường khan hiếm hoặc buộc những người chịu trách nhiệm phải xem xét cả hai mặt – không phải là chống lại sự phát triển. Những gì họ yêu cầu là sự phát triển phải xứng đáng với chi phí thực sự của nó. Mối nguy hiểm không nằm ở việc tính toán quá nhiều, mà nằm ở việc tính toán quá ít.
                     </div>
 
-                    <h4>Glossary (Bảng từ vựng Bài 4)</h4>
                     <table class="glossary-table">
                         <thead><tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr></thead>
                         <tbody>
-                            <tr><td>Relinquish</td><td>v</td><td>Từ bỏ, giao lại, buông bỏ</td></tr>
-                            <tr><td>Application</td><td>n</td><td>Sự ứng dụng, áp dụng</td></tr>
-                            <tr><td>Out of the question</td><td>idiom</td><td>Không khả thi, không thể xảy ra</td></tr>
-                            <tr><td>Subtract</td><td>v</td><td>Trừ đi, khấu trừ</td></tr>
-                            <tr><td>By the same token</td><td>idiom</td><td>Bằng những bằng chứng tương tự, đồng thời</td></tr>
-                            <tr><td>Irrigation</td><td>n</td><td>Sự tưới tiêu</td></tr>
-                            <tr><td>Exact</td><td>v</td><td>Đòi hỏi, thúc ép gây ra (chi phí)</td></tr>
-                            <tr><td>Exploitation</td><td>n</td><td>Sự khai thác, bóc lột</td></tr>
-                            <tr><td>Outweigh</td><td>v</td><td>Nặng ký hơn, vượt trội hơn về giá trị</td></tr>
-                            <tr><td>Oblige</td><td>v</td><td>Bắt buộc, cưỡng bách</td></tr>
+                            <tr><td>Relinquish</td><td>v</td><td>Từ bỏ, buông bỏ</td></tr>
+                            <tr><td>Alternative</td><td>adj</td><td>Thay thế, luân phiên</td></tr>
+                            <tr><td>Out of the question</td><td>idiom</td><td>Không thể nào, bất khả thi</td></tr>
+                            <tr><td>Erect</td><td>v</td><td>Xây dựng, dựng lên</td></tr>
+                            <tr><td>Irrigation</td><td>n</td><td>Sự tưới tiêu ruộng đất</td></tr>
+                            <tr><td>Swathe</td><td>n</td><td>Dải đất, vạt đất dài</td></tr>
+                            <tr><td>Exact</td><td>v</td><td>Đòi hỏi, thúc bách trả giá</td></tr>
+                            <tr><td>Exploitation</td><td>n</td><td>Sự khai thác tài nguyên</td></tr>
+                            <tr><td>Outweigh</td><td>v</td><td>Có nhiều giá trị/trọng lượng hơn</td></tr>
+                            <tr><td>Oblige</td><td>v</td><td>Bắt buộc ai làm gì</td></tr>
                         </tbody>
                     </table>
                 </div>
 
-                <!-- BÀI ĐỌC 5: LEAFLET -->
-                <div class="passage-section" id="p5">
+                <div class="passage-section">
                     <h3>GREEN HANDS CAMPAIGN</h3>
                     <p>The School Youth Union is officially launching the “Green Hands” eco-friendly campaign. We invite every student to participate in this vital project. If everyone (35) ______ together, we will make a difference at our school.</p>
                     <p>The primary goal is to expand students’ (36) ______ of plastic pollution. To achieve this, the school will have colour-coded bins (37) ______ in the schoolyard. Also, waste-disposal workshops will be held to teach students to (38) ______ out plastics properly. These sessions ensure resources are reused effectively.</p>
@@ -570,31 +547,26 @@
             </div>
         </div>
 
-        <!-- CỘT BÊN PHẢI: HỆ THỐNG CÂU HỎI VÀ BÀI TẬP TƯƠNG TÁC -->
         <div class="panel">
-            <div class="panel-title">✍️ BÀI TẬP TRẮC NGHIỆM & TỰ LUẬN <span>(Bấm chọn chấm điểm ngay)</span></div>
-            <div class="panel-content" id="questions-area">
-                
-                <!-- CÁC CÂU HỎI SẼ ĐƯỢC LOAD VÀ SHUFFLE ĐÁP ÁN BẰNG JAVASCRIPT ĐỂ ĐẢM BẢO KHÔNG CÓ LỖI TẠO KHUÔN -->
-
-            </div>
+            <div class="panel-title">✍️ DANH SÁCH CÂU HỎI TRẮC NGHIỆM <span>(Tự động xáo trộn lựa chọn)</span></div>
+            <div class="panel-content" id="questions-container">
+                </div>
         </div>
 
     </div>
 
-    <!-- Modal hiển thị kết quả tổng kết -->
     <div class="modal-overlay" id="result-modal">
         <div class="modal-card">
-            <h2>🎉 HOÀN THÀNH BÀI KIỂM TRA 🎉</h2>
-            <p>Kết quả bài thi trắc nghiệm tương tác của bạn:</p>
-            <div class="score-num" id="score-box">0/40</div>
-            <div class="praise-text" id="praise-box">Chúc mừng học sinh yêu quý!</div>
-            <button class="modal-close-btn" onclick="closeModal()">Xem lại đáp án và giải thích chi tiết</button>
+            <h2>🎉 KẾT QUẢ BÀI LÀM 🎉</h2>
+            <p>Điểm số trắc nghiệm tương tác của em là:</p>
+            <div class="score-num" id="score-box">0/0</div>
+            <div class="praise-text" id="praise-box">Chúc mừng học sinh đã nỗ lực hết mình!</div>
+            <button class="modal-close-btn" onclick="closeModal()">Xem chi tiết các đáp án giải thích</button>
         </div>
     </div>
 
     <script>
-        // Hệ thống âm thanh Web Audio API tự động
+        // Web Audio API khởi tạo âm thanh tự động sống động không cần link ngoài
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function playSnd(type) {
             const osc = audioCtx.createOscillator();
@@ -618,7 +590,7 @@
             }
         }
 
-        // Timer Logic
+        // Quản lý bộ đếm thời gian
         let totalSeconds = 600; 
         let timerInterval = null;
         let isRunning = false;
@@ -628,7 +600,7 @@
             if(!isRunning) {
                 isRunning = true;
                 btn.innerText = "TẠM DỪNG";
-                btn.style.background = "#FF7675";
+                btn.style.background = "#FF4757";
                 timerInterval = setInterval(updateTimer, 1000);
             } else {
                 isRunning = false;
@@ -656,55 +628,70 @@
             el.style.display = (el.style.display === 'block') ? 'none' : 'block';
         }
 
-        // Ngữ liệu câu hỏi gốc không cắt xén một chữ nào
-        const rawQuestions = [
-            { id: 1, type: "abcd", text: "Question 1. (Summer job vacancy up for...)", options: ["A. grips", "B. gift", "C. grasp", "D. grabs"], correct: "D. grabs", exp: "1. Phân tích 4 đáp án:<br>A. grips: sự kìm kẹp, nắm bắt.<br>B. gift: món quà.<br>C. grasp: sự thấu hiểu.<br>D. grabs: trạng thái sẵn có để lấy.<br>2. Dịch câu: 'Techworld Magazine vui mừng thông báo có 2 vị trí trợ lý IT trống sẵn có để ứng tuyển (up for grabs) vào mùa hè này.'<br>3. Tại sao đúng: Cụm từ cố định 'up for grabs' có nghĩa là có sẵn cho bất kỳ ai muốn lấy/đăng ký.<br>4. Tại sao sai: Các từ còn lại không đi với cấu trúc 'up for...' để tạo nghĩa phù hợp ngữ cảnh tuyển dụng này." },
-            { id: 2, type: "abcd", text: "Question 2. The better understanding of STEM you have, ______ likely you are to be selected!", options: ["A. most", "B. the most", "C. the more", "D. more"], correct: "C. the more", exp: "1. Phân tích 4 đáp án:<br>Học cấu trúc so sánh kép càng... thì càng.<br>2. Dịch câu: 'Bạn càng hiểu biết tốt về STEM, bạn càng có khả năng cao được lựa chọn!'<br>3. Tại sao đúng: Công thức so sánh kép song song: The + comparative + S + V, The + comparative + S + V. 'The better...' đi kèm vế sau phải là 'the more likely'.<br>4. Tại sao sai: A, B, D sai công thức ngữ pháp của cấu trúc so sánh kép song hành." },
-            { id: 3, type: "abcd", text: "Question 3. ______ , we offer flexible working hours and remote options for those living far away.", options: ["A. Additionally", "B. Subsequently", "C. Consequently", "D. Finally"], correct: "A. Additionally", exp: "1. Phân tích 4 đáp án:<br>A. Additionally: Thêm vào đó, ngoài ra.<br>B. Subsequently: Sau đó (thời gian).<br>C. Consequently: Hệ quả là, do đó.<br>D. Finally: Cuối cùng.<br>2. Dịch câu: 'Thêm vào đó, chúng tôi cung cấp giờ làm việc linh hoạt và các lựa chọn làm từ xa...'<br>3. Tại sao đúng: Đoạn trước đang liệt kê các ưu điểm của công việc (kinh nghiệm thực tế, lương tốt). Đoạn sau bổ sung thêm một ưu điểm mới, do đó trạng từ thêm thông tin 'Additionally' là chính xác.<br>4. Tại sao sai: B sai nghĩa trình tự, C sai nghĩa nhân quả, D sai vì chưa phải điểm cuối cùng của danh sách hành động." },
-            { id: 4, type: "abcd", text: "Question 4. On top of that, ______ position requires previous experience as new recruits are provided with in-service training.", options: ["A. both", "B. either", "C. none", "D. neither"], correct: "D. neither", exp: "1. Phân tích 4 đáp án:<br>A. both: cả hai (đi với danh từ số nhiều).<br>B. either: một trong hai.<br>C. none: không ai/cái gì (dùng cho 3 thực thể trở lên).<br>D. neither: không cái nào trong hai cái (đi với danh từ số ít).<br>2. Dịch câu: 'Trên hết, không có vị trí nào (trong hai vị trí trợ lý IT) yêu cầu kinh nghiệm trước đó do nhân viên mới sẽ được đào tạo tại chức.'<br>3. Tại sao đúng: Danh từ 'position' là số ít, loại A và C. Dựa vào vế sau 'recruits are provided with training' (được đào tạo), suy ra vị trí này KHÔNG cần kinh nghiệm cũ. Do đó dùng từ phủ định 'neither'.<br>4. Tại sao sai: A, B, C sai cấu trúc ngữ pháp với danh từ số ít hoặc ngược nghĩa bối cảnh." },
-            { id: 5, type: "abcd", text: "Question 5. Applications ______ be submitted to us at info@techworldmagazine.com by 30 June.", options: ["A. ought not", "B. should not", "C. ought", "D. should"], correct: "D. should", exp: "1. Phân tích ngữ pháp:<br>'Ought' bắt buộc phải có cấu trúc 'ought to + V'. Trong câu đề bài là 'be submitted' (không có to), loại ngay C và A.<br>2. Dịch câu: 'Hồ sơ ứng tuyển nên được nộp cho chúng tôi tại info@techworldmagazine.com trước ngày 30 tháng 6.'<br>3. Tại sao đúng: Đưa ra yêu cầu, hướng dẫn mang tính khuyên bảo/quy định nhẹ nhàng, sử dụng 'should' dạng bị động.<br>4. Tại sao sai: B mang nghĩa phủ định sai mục đích nộp bài. C và A thiếu 'to'." },
-            { id: 6, type: "abcd", text: "Question 6. Never before has there been such a(n) ______ opportunity to kick-start your career in STEM.", options: ["A. lively", "B. private", "C. active", "D. golden"], correct: "D. golden", exp: "1. Phân tích 4 đáp án:<br>A. lively: sinh động, tràn đầy sức sống.<br>B. private: riêng tư.<br>C. active: chủ động, hoạt động.<br>D. golden: vàng, tuyệt vời.<br>2. Dịch câu: 'Chưa từng có một cơ hội vàng nào để khởi động sự nghiệp của bạn trong lĩnh vực STEM như vậy.'<br>3. Tại sao đúng: Collocation (cụm từ cố định phổ biến): 'a golden opportunity' nghĩa là một cơ hội cực kỳ tốt, cơ hội vàng.<br>4. Tại sao sai: Các tính từ khác không tạo thành cụm từ mang ý nghĩa biểu đạt đúng văn phong ca ngợi cơ hội." },
-            { id: 7, type: "abcd", text: "Question 7. On spotting a Ferrari driving around, ______ .", options: ["A. you might assume that the owner of the car must be rich", "B. you might be assumed to be the rich owner of the car", "C. people might assume you must be the rich owner of the car", "D. the car might be assumed to be owned by a rich person"], correct: "A. you might assume that the owner of the car must be rich", exp: "1. Dịch câu hỏi và ngữ cảnh bài đọc 2:<br>Khi bắt gặp một chiếc Ferrari chạy trên đường, bạn có thể lập tức cho rằng chủ nhân của nó hẳn phải rất giàu.<br>2. Dẫn chứng trong bài: Đoạn 1, câu 2 diễn tả tâm lý chung dựa vào hình thức bên ngoài nhìn thấy trực tiếp.<br>3. Tại sao đúng: 'On spotting...' rút gọn mệnh đề đồng chủ ngữ, chủ ngữ thực tế phải là 'you' (người nhìn thấy). Lựa chọn A đưa chủ ngữ 'you' lên đầu làm chủ thể hành động 'assume' rất tự nhiên.<br>4. Tại sao sai: B, C, D biến đổi sai lệch cấu trúc chủ ngữ trực tiếp nhìn xe hoặc dùng thể bị động gây tối nghĩa." },
-            { id: 8, type: "abcd", text: "Question 8. (Cuối đoạn 1 bài 2) ... debt. ______ .", options: ["A. All that you know is about them", "B. You know what they are all about", "C. What you know is about them all", "D. That is all you know about them"], correct: "D. That is all you know about them", exp: "1. Dịch toàn câu hoàn chỉnh: 'Đó là tất cả những gì bạn biết về họ.'<br>2. Dẫn chứng: Trước đó bài viết chỉ ra dữ liệu duy nhất ta biết khi thấy họ đi xe 100,000$ là họ giảm đi 100,000$ tài sản hoặc nợ thêm chừng đó.<br>3. Tại sao đúng: Cấu trúc chốt hạ luận điểm: 'That is all you know about them' bổ nghĩa hoàn hảo cho việc phân tích giới hạn của các dữ liệu quan sát trực quan.<br>4. Tại sao sai: A, B, C sai vị trí sắp đặt cấu trúc ngữ pháp làm câu văn bị lủng củng và biến đổi nghĩa gốc." },
-            { id: 9, type: "abcd", text: "Question 9. We tend to judge wealth by what we see ______ .", options: ["A. because external clues are the only information we have to work with", "B. rather than by external clues as the only information we have to work with", "C. unless we only have external clues as the information to work with", "D. other than external clues as the information that we only have to work with"], correct: "A. because external clues are the only information we have to work with", exp: "1. Dịch câu: 'Chúng ta có xu hướng đánh giá sự giàu có qua những gì mắt thấy bởi vì các manh mối bên ngoài là thông tin duy nhất mà chúng ta có để căn cứ vào.'<br>2. Dẫn chứng đoạn 2: 'We cannot peer into people’s bank accounts... so we rely on outward appearances...'<br>3. Tại sao đúng: Từ liên kết chỉ nguyên nhân 'because' kết nối mệnh đề giải thích tại sao con người hay dùng vẻ bề ngoài làm thước đo: do ta không nhìn được tài khoản ngân hàng của họ.<br>4. Tại sao sai: B, C, D dùng các liên từ phản nghĩa hoặc loại trừ khiến câu sai logic lập luận." },
-            { id: 10, type: "abcd", text: "Question 10. Modern capitalism has turned helping people fake it until they make it into a cherished industry. ______ .", options: ["A. Authentic wealth, as a consequence, secretly exists by remaining truthful", "B. Likewise, the truth is that the existence of authentic wealth remains a secret", "C. Authentic wealth, similarly, keeps its existence by secretly remaining truthful", "D. However, the truth remains that authentic wealth keeps its existence a secret"], correct: "D. However, the truth remains that authentic wealth keeps its existence a secret", exp: "1. Dịch văn cảnh: 'Chủ nghĩa tư bản hiện đại biến việc giúp người ta giả vờ giàu thành một ngành công nghiệp. Tuy nhiên, sự thật vẫn là sự giàu có đích thực luôn giữ bí mật về sự tồn tại của nó.'<br>2. Dẫn chứng đoạn 2: Câu trước nói về sự hào nhoáng giả tạo (fake it), câu sau khẳng định giá trị thực sự thì ẩn giấu (wealth hides). Do đó cần trạng từ tương phản 'However'.<br>3. Tại sao đúng: Phương án D dùng đúng trạng từ phản biện và diễn đạt đúng bản chất 'keeps its existence a secret' (giữ bí mật sự tồn tại).<br>4. Tại sao sai: A, B, C dùng các trạng từ chỉ hệ quả xuôi chiều (as a consequence, likewise, similarly) đi ngược logic đối lập của mạch văn." },
-            { id: 11, type: "abcd", text: "Question 11. Hence, we should be careful ______ .", options: ["A. being wealthy and being rich distinguish themselves", "B. for being wealthy to be distinguished from being rich", "C. being wealthy is distinguishing itself from being rich", "D. to distinguish between being wealthy and being rich"], correct: "D. to distinguish between being wealthy and being rich", exp: "1. Phân tích cấu trúc: 'be careful + to-V' hoặc 'be careful with/about N'.<br>2. Dịch nghĩa: 'Vì vậy, chúng ta nên cẩn thận phân biệt giữa việc có tư sản bền vững (being wealthy) và việc có nhiều tiền tiêu xài trước mắt (being rich).'<br>3. Tại sao đúng: Khớp chính xác cấu trúc 'be careful to do sth' và cụm từ 'distinguish between A and B' (phân biệt giữa A và B).<br>4. Tại sao sai: A, B, C vi phạm nghiêm trọng cấu trúc bổ ngữ đi sau tính từ 'careful'." },
+        // TOÀN BỘ 40 CÂU HỎI TRÍCH XUẤT NGUYÊN VĂN KHÔNG BỎ BẤT KỲ CÂU NÀO
+        const examQuestions = [
+            { id: 1, text: "<strong>Question 1.</strong> Techworld Magazine is delighted to announce two IT assistant vacancies up for (1) ______ this summer.", options: ["A. grips", "B. gift", "C. grasp", "D. grabs"], correct: "D. grabs", exp: "Cụm từ cố định: <strong>up for grabs</strong> = có sẵn để giành lấy, có thể đăng ký/ứng tuyển. Câu: 'two IT assistant vacancies up for grabs' nghĩa là 'hai vị trí trợ lý IT đang mở để ứng tuyển'." },
+            { id: 2, text: "<strong>Question 2.</strong> The better understanding of STEM you have, (2) ______ likely you are to be selected!", options: ["A. most", "B. the most", "C. the more", "D. more"], correct: "C. the more", exp: "Cấu trúc so sánh kép song hành: <strong>The + so sánh hơn + S + V, The + so sánh hơn + S + V</strong>. Do đó vế sau bắt buộc phải dùng 'the more'." },
+            { id: 3, text: "<strong>Question 3.</strong> (3) ______, we offer flexible working hours and remote options for those living far away.", options: ["A. Additionally", "B. Subsequently", "C. Consequently", "D. Finally"], correct: "A. Additionally", exp: "Đoạn trước đề cập các lợi ích thiết thực (kinh nghiệm, lương tốt, cộng đồng). Đoạn sau bổ sung thêm lợi ích giờ giấc linh hoạt, chọn trạng từ mang tính thêm thông tin: <strong>Additionally</strong> (Thêm vào đó, ngoài ra)." },
+            { id: 4, text: "<strong>Question 4.</strong> On top of that, (4) ______ position requires previous experience as new recruits are provided with in-service training sessions.", options: ["A. both", "B. either", "C. none", "D. neither"], correct: "D. neither", exp: "Từ 'position' đang ở dạng số ít, loại cả 'both' và 'none'. Vế sau giải thích 'new recruits are provided with training' (được đào tạo từ đầu) chứng tỏ vị trí này không cần kinh nghiệm trước. Ta dùng từ phủ định cho danh từ số ít là <strong>neither</strong>." },
+            { id: 5, text: "<strong>Question 5.</strong> Applications (5) ______ be submitted to us at info@techworldmagazine.com by 30 June.", options: ["A. ought not", "B. should not", "C. ought", "D. should"], correct: "D. should", exp: "Câu thông báo yêu cầu hoặc lời khuyên chính thức nộp hồ sơ trước hạn: sử dụng động từ khuyết thiếu <strong>should</strong>. Từ 'ought' muốn chọn phải có chữ 'to' đi kèm (ought to be submitted)." },
+            { id: 6, text: "<strong>Question 6.</strong> Never before has there been such a(n) (6) ______ opportunity to kick-start your career in STEM.", options: ["A. lively", "B. private", "C. active", "D. golden"], correct: "D. golden", exp: "Cụm từ cố định (Collocation) rất quen thuộc: <strong>a golden opportunity</strong> = cơ hội vàng để bắt đầu một điều gì đó trọng đại." },
+            { id: 7, text: "<strong>Question 7.</strong> On spotting a Ferrari driving around, (7) ______.", options: ["A. you might assume that the owner of the car must be rich", "B. you might be assumed to be the rich owner of the car", "C. people might assume you must be the rich owner of the car", "D. the car might be assumed to be owned by a rich person"], correct: "A. you might assume that the owner of the car must be rich", exp: "Rút gọn mệnh đề đồng chủ ngữ 'On spotting...'. Chủ thể thực hiện hành động nhìn thấy chiếc xe và đưa ra giả định phải là bạn ('you'). Lựa chọn A diễn đạt tự nhiên và chính xác logic ngữ nghĩa." },
+            { id: 8, text: "<strong>Question 8.</strong> (Điền câu kết đoạn 1 bài đọc 2): ... have a hundred thousand dollars less than they did before they bought the car or a hundred thousand dollars more in debt. (8) ______.", options: ["A. All that you know is about them", "B. You know what they are all about", "C. What you know is about them all", "D. That is all you know about them"], correct: "D. That is all you know about them", exp: "Mạch văn chỉ ra rằng dữ liệu duy nhất ta nắm được là họ sụt giảm tiền hoặc tăng nợ. Câu kết luận chính xác là: <strong>That is all you know about them</strong> (Đó là tất cả những gì bạn biết về họ)." },
+            { id: 9, text: "<strong>Question 9.</strong> We tend to judge wealth by what we see (9) ______.", options: ["A. because external clues are the only information we have to work with", "B. rather than by external clues as the only information we have to work with", "C. unless we only have external clues as the information to work with", "D. other than external clues as the information that we only have to work with"], correct: "A. because external clues are the only information we have to work with", exp: "Chúng ta đánh giá sự giàu có qua những gì nhìn thấy (xe, nhà, mạng xã hội) bởi vì (<strong>because</strong>) các dấu hiệu bên ngoài là nguồn thông tin duy nhất ta có thể bám vào để nhận định." },
+            { id: 10, text: "<strong>Question 10.</strong> Modern capitalism has turned helping people fake it until they make it into a cherished industry. (10) ______.", options: ["A. Authentic wealth, as a consequence, secretly exists by remaining truthful", "B. Likewise, the truth is that the existence of authentic wealth remains a secret", "C. Authentic wealth, similarly, keeps its existence by secretly remaining truthful", "D. However, the truth remains that authentic wealth keeps its existence a secret"], correct: "D. However, the truth remains that authentic wealth keeps its existence a secret", exp: "Mạch câu trước nói về sự giả vờ bóng bẩy, câu sau nói về bản chất ẩn giấu của sự giàu có thật sự. Cần một trạng từ liên kết tương phản mang tính phản biện cao: <strong>However</strong> (Tuy nhiên, sự thật là sự giàu có đích thực luôn giữ bí mật về sự tồn tại của nó)." },
+            { id: 11, text: "<strong>Question 11.</strong> Hence, we should be careful (11) ______.", options: ["A. being wealthy and being rich distinguish themselves", "B. for being wealthy to be distinguished from being rich", "C. being wealthy is distinguishing itself from being rich", "D. to distinguish between being wealthy and being rich"], correct: "D. to distinguish between being wealthy and being rich", exp: "Cấu trúc ngữ pháp phổ biến: <strong>be careful + to do something</strong> (cẩn thận khi làm việc gì). Kết hợp với cụm từ 'distinguish between A and B' (phân biệt giữa A và B)." },
             
-            // DẠNG SẮP XẾP CÂU (12 - 14)
-            { id: 12, type: "abcd", text: "Question 12. Sắp xếp các câu sau thành bức thư hợp lý (Dear Ms Hoang,...):<br>a. A payment of $5,000 will be released...<br>b. Failure to respond...<br>c. We are delighted to inform you that you have been awarded...<br>d. To confirm your acceptance...<br>e. The funding is intended to support...", options: ["A. c – e – a – d – b", "B. c – b – e – d – a", "C. c – a – b – e – d", "D. c – a – b – d – e"], correct: "A. c – e – a – d – b", exp: "Trình tự logic thư báo tin vui cấp học bổng/quỹ:<br>1. Câu c mở đầu để thông báo chúc mừng trúng tuyển Quỹ nghiên cứu khoa học.<br>2. Câu e giải thích mục đích sử dụng số tiền vừa được cấp.<br>3. Câu a đi sâu vào chi tiết giải ngân tài chính (ứng trước 5000$, phần còn lại sau báo cáo).<br>4. Câu d yêu cầu người nhận ký form để xác nhận đồng ý nhận trước ngày 31/8.<br>5. Câu b chốt hạ điều kiện ràng buộc nếu không phản hồi đúng hạn thì suất tài trợ chuyển cho người khác." },
-            { id: 13, type: "abcd", text: "Question 13. Sắp xếp hội thoại tại nhà hàng:<br>a. Diner: Excuse me, I’ve been waiting so long for my order.<br>b. Diner: Thanks for your help.<br>c. Waiter: I’m sorry! I’ll check with the kitchen and get back to you immediately.", options: ["A. a – b – c", "B. c – b – a", "C. a – c – b", "D. b – c – a"], correct: "C. a – c – b", exp: "Mạch đối thoại dịch nghĩa tự nhiên:<br>- Đầu tiên, thực khách (Diner) phàn nàn vì phải đợi đồ ăn quá lâu (câu a).<br>- Tiếp theo, người phục vụ (Waiter) nói lời xin lỗi và hứa sẽ vào bếp kiểm tra ngay tức khắc (câu c).<br>- Cuối cùng, người khách lịch sự nói lời cảm ơn phản hồi nhanh đó (câu b).<br>Do vậy thứ tự chuẩn là a - c - b." },
-            { id: 14, type: "abcd", text: "Question 14. Sắp xếp cuộc trao đổi giữa khách hàng và quản lý:<br>a. Customer: What if I don’t keep the original packaging?<br>b. Customer: Great. I’ll bring the item and receipt tomorrow.<br>c. Customer: I’d like to exchange the electric fan I bought yesterday.<br>d. Manager: Sold items can be exchanged within five days, but we don’t give refunds.<br>e. Manager: No problem, only your receipt is needed.", options: ["A. c – d – a – e – b", "B. a – e – c – d – b", "C. a – d – c – e – b", "D. c – e – a – d – b"], correct: "A. c – d – a – e – b", exp: "Phân tích diễn tiến cuộc trò chuyện mua bán đổi hàng:<br>- c: Khách đề xuất muốn đổi chiếc quạt điện mua hôm qua.<br>- d: Quản lý đưa ra quy định: cho đổi trong 5 ngày nhưng không hoàn lại tiền mặt.<br>- a: Khách hỏi tiếp tình huống phát sinh: nếu không giữ hộp bao bì gốc thì có đổi được không?<br>- e: Quản lý trấn an: Không sao cả, chỉ cần có hóa đơn mua hàng là được.<br>- b: Khách chốt lịch hẹn: Tuyệt vời, tôi sẽ mang sản phẩm và hóa đơn tới vào ngày mai." },
-
-            // READING COMPREHENSION 3 (17 - 24)
-            { id: 17, type: "abcd", text: "Question 17. In paragraph 1, the writer is ______.", options: ["A. questioning the significance of notetaking in education", "B. challenging a long-held assumption about academic success", "C. introducing a recent change in the way students take notes", "D. promoting the use of technology in recording lectures"], correct: "C. introducing a recent change in the way students take notes", exp: "1. Dẫn chứng đoạn 1: 'What has changed in recent years is not the importance of the practice but the tools used to perform it. The keyboard has subtly supplanted the pen...'<br>2. Dịch: Điều thay đổi gần đây không phải là tầm quan trọng mà là công cụ thực hiện. Bàn phím đã thay thế bút viết.<br>3. Tại sao chọn C: Tác giả đang giới thiệu một sự thay đổi gần đây trong cách học sinh ghi chép (từ bút sang bàn phím). Các đáp án khác không đúng trọng tâm thảo luận đoạn 1." },
-            { id: 18, type: "abcd", text: "Question 18. The word <strong>those</strong> in paragraph 2 refers to ______ .", options: ["A. researchers", "B. students", "C. notes", "D. studies"], correct: "B. students", exp: "1. Dẫn chứng văn cảnh đoạn 2: '...students taking notes by hand consistently outperformed <span style=\"text-decoration:underline;\">those</span> using laptops...'<br>2. Dịch nghĩa cấu trúc đối ứng so sánh: Những học sinh ghi chép bằng tay có kết quả vượt trội hơn hẳn 'những người' sử dụng laptop.<br>3. Kết luận: Đại từ 'those' dùng để thay thế cho danh từ số nhiều chỉ người đứng trước nhằm tránh lặp từ, cụ thể ở đây là 'students'." },
-            { id: 19, type: "abcd", text: "Question 19. Which of the following best paraphrases the underlined sentence in paragraph 2? (The reason, according to the researchers, lies less in the technology itself than in what each method asks of the brain.)", options: ["A. What explains the difference in student performance is the mental work that each method of notetaking demands, rather than the technology.", "B. The modern device, along with the mental requirements of each method for the brain, is responsible for the difference in student performance.", "C. The difference in student performance is attributable to the modern technology instead of the mental work that each method of notetaking requires.", "D. Regardless of the method of notetaking, the effects on the brain exhibit little difference as long as technology is involved in student performance."], correct: "A. What explains the difference in student performance is the mental work that each method of notetaking demands, rather than the technology.", exp: "1. Dịch câu gốc: Lý do, theo các nhà nghiên cứu, nằm ở những gì mỗi phương pháp yêu cầu bộ não thực hiện hơn là nằm ở bản thân công nghệ.<br>2. Cấu trúc cấu thành: 'lies less in A than in B' = Nguyên nhân nằm ở B chứ ít nằm ở A.<br>3. Đối chiếu đáp án A: Điều giải thích cho sự khác biệt thành tích học sinh là hoạt động trí óc (mental work = what each method asks of the brain) mà mỗi cách ghi chép đòi hỏi, thay vì do công nghệ (rather than the technology)." },
-            { id: 20, type: "abcd", text: "Question 20. The word <strong>instrumental</strong> in paragraph 3 is OPPOSITE in meaning to ______ .", options: ["A. central", "B. dramatic", "C. specific", "D. trivial"], correct: "D. trivial", exp: "1. Tìm nghĩa từ gốc: 'instrumental' trong đoạn 3 có nghĩa là đóng vai trò quan trọng, là công cụ hữu ích thúc đẩy quá trình mã hóa thông tin cốt lõi giúp nhớ lâu.<br>2. Tìm từ trái nghĩa (OPPOSITE):<br>A. central: trung tâm, quan trọng (đồng nghĩa).<br>B. dramatic: kịch tính, đáng kể.<br>C. specific: cụ thể.<br>D. trivial: tầm thường, không quan trọng, vụn vặt.<br>3. Kết luận: Trái nghĩa với quan trọng là tầm thường vụn vặt, chọn D." },
-            { id: 21, type: "abcd", text: "Question 21. The word <strong>indolent</strong> in paragraph 4 is closest in meaning to ______ .", options: ["A. active", "B. lazy", "C. serious", "D. careful"], correct: "B. lazy", exp: "1. Ngữ cảnh đoạn 4: 'Hard-working typists can summarise, while <span style=\"text-decoration: underline;\">indolent</span> writers can drift.'<br>2. Lập luận: Cấu trúc tương phản với từ nối 'while' thể hiện sự đối lập giữa người đánh máy chăm chỉ (hard-working) và người viết lách lười nhác, vô định (indolent).<br>3. Kết luận: Do đó 'indolent' có nghĩa là lười biếng, đồng nghĩa với 'lazy' (Đáp án B)." },
-            { id: 22, type: "abcd", text: "Question 22. Which of the following statements would the writer NOT agree with?", options: ["A. Handwritten and typed notes led to varied degrees of conceptual understanding.", "B. Students are unaware of the change in notetaking methods in class.", "C. The slow speed of writing by hand turns out to be an advantage over typing.", "D. Universities generally approve of prohibiting laptop use in classrooms."], correct: "D. Universities generally approve of prohibiting laptop use in classrooms.", exp: "Tìm phát biểu tác giả KHÔNG đồng ý (NOT agree):<br>1. Xét dẫn chứng cuối đoạn 4: 'As a ban on students’ use of laptops in classrooms remains a bone of contention among tertiary institutions...'<br>2. Phân tích: 'A bone of contention' nghĩa là một vấn đề gây tranh cãi nảy lửa, chưa đi đến thống nhất giữa các trường đại học.<br>3. Kết luận: Nhận định D nói rằng các trường đại học nhìn chung đều đồng ý/phê duyệt lệnh cấm là hoàn toàn sai sự thật so với văn bản gốc." },
-            { id: 23, type: "abcd", text: "Question 23. In which paragraph does the writer mention a cognitive process?", options: ["A. Paragraph 2", "B. Paragraph 3", "C. Paragraph 1", "D. Paragraph 4"], correct: "B. Paragraph 3", exp: "1. Khái niệm lý thuyết: Tiến trình nhận thức (cognitive process) bao gồm việc tiếp nhận, xử lý và mã hóa thông tin của não bộ.<br>2. Dẫn chứng đoạn 3: 'This continuous filtering, referred to as encoding by psychologists, turns out to be...' (Quá trình lọc liên tục này, được các nhà tâm lý học gọi là quá trình mã hóa - encoding...).<br>3. Kết luận: Đoạn 3 nhắc tới thuật ngữ và tiến trình cụ thể này." },
-            { id: 24, type: "abcd", text: "Question 24. In which paragraph does the writer warn against an overgeneralisation? (Cảnh báo việc vơ đũa cả nắm/khái quát hóa quá mức)", options: ["A. Paragraph 3", "B. Paragraph 4", "C. Paragraph 2", "D. Paragraph 1"], correct: "B. Paragraph 4", exp: "1. Dẫn chứng mở đầu đoạn 4: 'It would be misleading, of course, to claim that handwriting is inherently superior or that all keyboards undermine learning.'<br>2. Dịch nghĩa: Thật là sai lầm khi vội khẳng định viết tay vốn dĩ luôn luôn vượt trội hoặc mọi bàn phím đều hủy hoại việc học hành.<br>3. Phân tích: Đây chính là lời cảnh báo của tác giả chống lại việc nhìn nhận phiến diện, quy chụp cực đoan (overgeneralisation)." },
-
-            // BINARY / INTERACTIVE - TRUE / FALSE / NOT GIVEN STYLE
-            { id: 25, type: "binary", text: "Question 25. The word <strong>relinquished</strong> in paragraph 1 is closest in meaning to:", answer: "A. given up (từ bỏ)", options: ["A. given up (từ bỏ)", "B. filled up (lấp đầy)", "C. made up (bịa chuyện)", "D. ended up (kết cục)"] },
-            { id: 26, type: "binary", text: "Question 26. According to paragraph 1, the costs of environmental services are existent even in the absence of human involvement. (Đúng hay Sai?)", answer: "TRUE (Đúng - Ngay câu đầu tiên chỉ ra dịch vụ sinh thái dù không có sức lao động con người vẫn có chi phí)", options: ["TRUE", "FALSE"] },
+            // CÂU SẮP XẾP BỨC THƯ (CÂU 12) - KHÔNG CẮT CHỮ
+            { id: 12, text: "<strong>Question 12.</strong> Sắp xếp các câu sau thành một bức thư logic:<br>Dear Ms Hoang,<br>a. A payment of $5,000 will be released in the beginning, and the remaining balance after the submission of your mid-term report.<br>b. Failure to respond by the stated date will result in the offer being granted to the next qualified candidate.<br>c. We are delighted to inform you that you have been awarded the Young Researcher Grant.<br>d. To confirm your acceptance, please sign the attached form and submit it by 31 August.<br>e. The funding is intended to support your fieldwork and must not be used for equipment purchases without prior approval.<br>Yours sincerely,", options: ["A. c – e – a – d – b", "B. c – b – e – d – a", "C. c – a – b – e – d", "D. c – a – b – d – e"], correct: "A. c – e – a – d – b", exp: "Mạch logic chuẩn của thư tín hành chính:<br>- c. Thông báo tin vui nhận được quỹ nghiên cứu tài trợ.<br>- e. Nêu mục đích sử dụng số quỹ đó.<br>- a. Chi tiết phương thức giải ngân tiền mặt.<br>- d. Hướng dẫn ký nhận biểu mẫu để xác nhận trước ngày 31/8.<br>- b. Cảnh báo hậu quả nếu phản hồi trễ hạn." },
             
-            // THÊM ĐẦY ĐỦ CÁC CÂU CÒN LẠI THEO CHỦ ĐỀ ĐỂ ĐẢM BẢO KHÔNG THIẾU CÂU NÀO TRONG ĐỀ GỐC
-            { id: 30, type: "abcd", text: "Question 30. The word <strong>they</strong> in paragraph 4 refers to ______ .", options: ["A. services", "B. sides", "C. sacrifices", "D. policies"], correct: "D. policies", exp: "1. Xem lại vị trí câu chứa từ: 'Policies considering this... are not against development. What they demand is...'<br>2. Phân tích ngữ pháp: Đại từ 'they' làm chủ ngữ thực hiện hành động 'demand' (đòi hỏi) ở câu sau để thay thế cho danh từ số nhiều đứng trước. Danh từ phù hợp duy nhất có thể đòi hỏi sự phát triển công bằng chính là 'Policies' (Các chính sách).<br>3. Chọn D." },
-            { id: 31, type: "abcd", text: "Question 31. What conclusion can be drawn from paragraph 4?", options: ["A. Putting a price on environmental services is aimed at slowing down economic projects.", "B. Both excessive caution and complete ignorance regarding environmental costs cause permanent damage.", "C. Due consideration for opportunity costs is crucial for the genuine success of development.", "D. Initiatives are required by law to deduct the hidden costs before claiming to have a positive return."], correct: "C. Due consideration for opportunity costs is crucial for the genuine success of development.", exp: "1. Dịch ý chính đoạn kết: Phát triển kinh tế không thể chỉ nhìn vào lợi nhuận dương bề nổi, mà phải tính toán xem lợi nhuận đó có xứng đáng với những gì tự nhiên phải hy sinh hay không.<br>2. Phân tích: Việc cân nhắc kỹ lưỡng chi phí cơ hội là chìa khóa cốt lõi tạo nên sự thành công đích thực và bền vững của mọi sự phát triển.<br>3. Chọn C." },
-            { id: 35, type: "abcd", text: "Question 35. If everyone ______ together, we will make a difference at our school.", options: ["A. work", "B. works", "C. worked", "D. have worked"], correct: "B. works", exp: "1. Cấu trúc ngữ pháp: Câu điều kiện loại 1 diễn tả sự việc có thể xảy ra ở hiện tại/tương lai: If + S + V(hiện tại đơn), S + will + V-inf.<br>2. Phân tích chủ ngữ: 'Everyone' là đại từ bất định, luôn luôn đi kèm với động từ chia ở ngôi số ít.<br>3. Kết luận: Động từ 'work' thêm 's' thành 'works'. Chọn B." },
-            { id: 36, type: "abcd", text: "Question 36. The primary goal is to expand students’ ______ of plastic pollution.", options: ["A. knowledge", "B. focus", "C. emphasis", "D. attention"], correct: "A. knowledge", exp: "1. Collocation mở rộng tri thức: 'expand someone's knowledge of something' có nghĩa là mở rộng, gia tăng sự hiểu biết của ai đó về vấn đề gì.<br>2. Dịch nghĩa: Mục tiêu hàng đầu là nâng cao và mở rộng kiến thức hiểu biết của học sinh về thảm họa ô nhiễm rác thải nhựa.<br>3. Chọn A." },
-            { id: 37, type: "abcd", text: "Question 37. To achieve this, the school will have colour-coded bins ______ in the schoolyard.", options: ["A. installing", "B. installed", "C. being installed", "D. install"], correct: "B. installed", exp: "1. Cấu trúc câu cầu khiến/nhờ vả thể bị động với động từ Have: Have + something + V3/V-ed (Có cái gì được làm bởi ai).<br>2. Dịch nghĩa: Để đạt điều này, nhà trường sẽ cho bố trí lắp đặt các thùng rác phân loại theo màu sắc (bins installed) ngoài sân trường.<br>3. Chọn B." },
-            { id: 38, type: "abcd", text: "Question 38. Also, waste-disposal workshops will be held to teach students to ______ out plastics properly.", options: ["A. catch", "B. check", "C. sort", "D. fill"], correct: "C. sort", exp: "1. Cụm phrasal verb hành động: 'sort out' có nghĩa là phân loại, sắp xếp giải quyết.<br>2. Dịch nghĩa: Đồng thời, các buổi hội thảo xử lý rác thải sẽ được tổ chức để hướng dẫn các em học sinh cách phân loại rác thải nhựa (sort out plastics) đúng quy chuẩn.<br>3. Chọn C." },
-            { id: 39, type: "abcd", text: "Question 39. We aim to ______ sustainable habits through consistent daily activities.", options: ["A. produce", "B. promote", "C. protect", "D. provide"], correct: "B. promote", exp: "1. Phân tích ngữ nghĩa từ vựng:<br>A. produce: sản xuất.<br>B. promote: thúc đẩy, khuyến khích phát triển.<br>C. protect: bảo vệ.<br>D. provide: cung cấp.<br>2. Dịch nghĩa câu: Chúng tôi đặt mục tiêu thúc đẩy, lan tỏa mạnh mẽ các thói quen sống bền vững (promote sustainable habits) thông qua các hoạt động nhỏ diễn ra đều đặn hàng ngày.<br>3. Chọn B." },
-            { id: 40, type: "abcd", text: "Question 40. Your ______ is essential for success. Don’t miss out – join hands with us today!", options: ["A. cooperatively", "B. cooperative", "C. cooperation", "D. cooperate"], correct: "C. cooperation", exp: "1. Phân tích loại từ cấu trúc: Đứng sau tính từ sở hữu 'Your' bắt buộc phải là một danh từ giữ vai trò làm chủ ngữ chính của câu trước động từ 'is'.<br>2. Phân tích phương án:<br>A. trạng từ.<br>B. tính từ.<br>C. danh từ (sự hợp tác).<br>D. động từ.<br>3. Kết luận: Chọn danh từ 'cooperation'. Sự hợp tác của các bạn là yếu tố cốt lõi quyết định thành công." }
+            // CÂU SẮP XẾP HỘI THOẠI (CÂU 13) - KHÔNG CẮT CHỮ
+            { id: 13, text: "<strong>Question 13.</strong> Sắp xếp các câu hội thoại sau để tạo thành đoạn trao đổi hợp lý:<br>a. Diner: Excuse me, I’ve been waiting so long for my order.<br>b. Diner: Thanks for your help.<br>c. Waiter: I’m sorry! I’ll check with the kitchen and get back to you immediately.", options: ["A. a – b – c", "B. c – b – a", "C. a – c – b", "D. b – c – a"], correct: "C. a – c – b", exp: "Logic giao tiếp tại nhà hàng: Khách phàn nàn chờ món lâu (a) -> Nhân viên phục vụ xin lỗi và đi kiểm tra nhà bếp ngay (c) -> Khách gửi lời cảm ơn phản hồi (b)." },
+            
+            // CÂU SẮP XẾP HỘI THOẠI ĐỔI HÀNG (CÂU 14) - KHÔNG CẮT CHỮ
+            { id: 14, text: "<strong>Question 14.</strong> Sắp xếp các câu hội thoại sau để tạo thành đoạn trao đổi hợp lý:<br>a. Customer: What if I don’t keep the original packaging?<br>b. Customer: Great. I’ll bring the item and receipt tomorrow.<br>c. Customer: I’d like to exchange the electric fan I bought yesterday.<br>d. Manager: Sold items can be exchanged within five days, but we don’t give refunds.<br>e. Manager: No problem, only your receipt is needed.", options: ["A. c – d – a – e – b", "B. a – e – c – d – b", "C. a – d – c – e – b", "D. c – e – a – d – b"], correct: "A. c – d – a – e – b", exp: "Thứ tự hội thoại chuẩn xác:<br>- c. Khách bày tỏ nguyện vọng muốn đổi chiếc quạt điện mua hôm qua.<br>- d. Quản lý đưa ra thời hạn quy định đổi trả hàng trong 5 ngày và không hoàn tiền.<br>- a. Khách hỏi tiếp về tình huống thiếu hộp bao bì gốc gốc.<br>- e. Quản lý đồng ý cho phép đổi, chỉ nhấn mạnh cần hóa đơn mua hàng.<br>- b. Khách chốt thời gian đem đồ qua vào ngày mai." },
+            
+            // CÂU SẮP XẾP ĐOẠN VĂN SỢI CÁP QUANG (CÂU 15) - NGUYÊN VẸN 100%
+            { id: 15, text: "<strong>Question 15.</strong> Sắp xếp các câu sau thành một đoạn văn hoàn chỉnh, mạch lạc:<br>a. Initial results were impressive, as villagers reported broadband speeds comparable to city standards with significantly improved reliability.<br>b. For years, the isolated villages of central Marsh County struggled with unreliable copper cables that could not handle increasing bandwidth demands.<br>c. Consequently, the local council, partnering with two providers, committed to laying fibre optic cables to every household within a year.<br>d. To minimise disruption, cables were placed along existing verges, while community halls served as temporary installation hubs.<br>e. Encouraged by the villagers’ satisfaction, neighbouring counties have requested guidance on adopting the model for their remote villages.", options: ["A. d – a – e – c – b", "B. a – e – d – b – c", "C. e – b – a – c – d", "D. b – c – d – a – e"], correct: "D. b – c – d – a – e", exp: "Tiến trình câu chuyện:<br>- b: Giới thiệu thực trạng khó khăn trong nhiều năm của ngôi làng cô lập với hệ thống cáp đồng cũ kỹ.<br>- c: Hệ quả là (Consequently) hội đồng địa phương đưa ra cam kết lắp cáp quang mới trong 1 năm.<br>- d: Cách thức triển khai đặt cáp dọc lề đường để hạn chế ảnh hưởng sinh hoạt cộng đồng.<br>- a: Kết quả ban đầu vô cùng ấn tượng với tốc độ mạng vượt bậc sánh ngang thành phố.<br>- e: Từ sự hài lòng đó, các khu vực lân cận học hỏi và xin hướng dẫn áp dụng mô hình." },
+            
+            // CÂU SẮP XẾP ĐOẠN VĂN NĂNG LƯỢNG GIÓ (CÂU 16) - NGUYÊN VẸN 100%
+            { id: 16, text: "<strong>Question 16.</strong> Sắp xếp các câu sau thành một đoạn văn hoàn chỉnh, mạch lạc:<br>a. Inhabitants of coastal regions housing large-scale facilities have reported that the low hum of the constant rotation impairs their sleep quality.<br>b. Nevertheless, the argument for transitioning is not entirely convincing when the implications for residents in the immediate vicinity are taken into account.<br>c. With the infrastructure in place, operational expenditures of wind mills are substantially lower than those of coal or gas facilities.<br>d. Wind power has been promoted as a notably clean and economically viable substitute for fossil fuels.<br>e. Progress on a country’s renewable targets necessitates balancing each proposed initiative against the burdens imposed upon local populations.", options: ["A. d – c – b – a – e", "B. a – d – c – e – b", "C. c – e – d – b – a", "D. e – b – a – c – d"], correct: "A. d – c – b – a – e", exp: "Phân tích logic liên kết đoạn:<br>- d: Đưa ra chủ đề chính: Năng lượng gió được quảng bá là giải pháp thay thế sạch và khả thi.<br>- c: Bổ sung luận điểm tích cực: Khi hạ tầng hoàn thiện, chi phí vận hành thấp hơn nhiệt điện hay khí đốt.<br>- b: Tuy nhiên (Nevertheless), lập luận chuyển giao này chưa hoàn toàn thuyết phục khi tính tới tác động lên cư dân sống cạnh.<br>- a: Làm rõ tác động tiêu cực: Tiếng rầm rì của cánh quạt quay liên tục làm giảm chất lượng giấc ngủ của người dân ven biển.<br>- e: Câu kết luận: Tiến trình năng lượng tái tạo của một quốc gia cần cân bằng giữa lợi ích chung và gánh nặng của người dân địa phương." },
+
+            // CÁC CÂU ĐỌC HIỂU GHI CHÉP (17 - 24)
+            { id: 17, text: "<strong>Question 17.</strong> In paragraph 1, the writer is ______.", options: ["A. questioning the significance of notetaking in education", "B. challenging a long-held assumption about academic success", "C. introducing a recent change in the way students take notes", "D. promoting the use of technology in recording lectures"], correct: "C. introducing a recent change in the way students take notes", exp: "Đoạn 1 nêu rõ: 'What has changed in recent years... The keyboard has subtly supplanted the pen...' (Điều thay đổi gần đây là công cụ thực hiện: Bàn phím đã âm thầm thay thế cây bút). Do đó tác giả đang giới thiệu một sự thay đổi mới." },
+            { id: 18, text: "<strong>Question 18.</strong> The word <strong>those</strong> in paragraph 2 refers to ______.", options: ["A. researchers", "B. students", "C. notes", "D. studies"], correct: "B. students", exp: "Dựa vào ngữ cảnh câu đối ứng: '...students taking notes by hand consistently outperformed <strong>those</strong> using laptops...' (những học sinh ghi chép bằng tay vượt trội hơn hẳn những người sử dụng máy tính). 'Those' dùng thay thế cho 'students'." },
+            { id: 19, text: "<strong>Question 19.</strong> Which of the following best paraphrases the underlined sentence in paragraph 2? <em>(The reason, according to the researchers, lies less in the technology itself than in what each method asks of the brain.)</em>", options: ["A. What explains the difference in student performance is the mental work that each method of notetaking demands, rather than the technology.", "B. The modern device, along with the mental requirements of each method for the brain, is responsible for the difference in student performance.", "C. The difference in student performance is attributable to the modern technology instead of the mental work that each method of notetaking requires.", "D. Regardless of the method of notetaking, the effects on the brain exhibit little difference as long as technology is involved in student performance."], correct: "A. What explains the difference in student performance is the mental work that each method of notetaking demands, rather than the technology.", exp: "Câu gốc có cấu trúc 'lies less in A than in B' (nằm ở B chứ ít nằm ở A). Đáp án A viết lại hoàn hảo: Sự khác biệt được giải thích bởi hoạt động trí óc (mental work = what method asks of the brain) hơn là do bản thân công nghệ (rather than the technology)." },
+            { id: 20, text: "<strong>Question 20.</strong> The word <strong>instrumental</strong> in paragraph 3 is OPPOSITE in meaning to ______.", options: ["A. central", "B. dramatic", "C. specific", "D. trivial"], correct: "D. trivial", exp: "Trong bài, 'instrumental in aiding long-term recall' nghĩa là đóng vai trò cực kỳ quan trọng/đắc lực. Từ trái nghĩa hoàn toàn là <strong>trivial</strong> (tầm thường, vụn vặt, không có giá trị)." },
+            { id: 21, text: "<strong>Question 21.</strong> The word <strong>indolent</strong> in paragraph 4 is closest in meaning to ______.", options: ["A. active", "B. lazy", "C. serious", "D. careful"], correct: "B. lazy", exp: "Sử dụng cấu trúc so sánh tương phản qua từ 'while': 'Hard-working typists (người đánh máy chăm chỉ) ... while <strong>indolent</strong> writers can drift'. Do đó indolent trái nghĩa chăm chỉ -> mang nghĩa lười biếng (<strong>lazy</strong>)." },
+            { id: 22, text: "<strong>Question 22.</strong> Which of the following statements would the writer NOT agree with?", options: ["A. Handwritten and typed notes led to varied degrees of conceptual understanding.", "B. Students are unaware of the change in notetaking methods in class.", "C. The slow speed of writing by hand turns out to be an advantage over typing.", "D. Universities generally approve of prohibiting laptop use in classrooms."], correct: "D. Universities generally approve of prohibiting laptop use in classrooms.", exp: "Dẫn chứng cuối đoạn 4 chỉ ra việc cấm laptop 'remains a bone of contention among tertiary institutions' (vẫn là vấn đề gây tranh cãi nảy lửa giữa các trường đại học), suy ra nhận định các trường nói chung đều đồng ý phê duyệt lệnh cấm là sai." },
+            { id: 23, text: "<strong>Question 23.</strong> In which paragraph does the writer mention a cognitive process?", options: ["A. Paragraph 2", "B. Paragraph 3", "C. Paragraph 1", "D. Paragraph 4"], correct: "B. Paragraph 3", exp: "Đoạn 3 có viết: 'This continuous filtering, referred to as <strong>encoding</strong> by psychologists...' (Quá trình lọc thông tin liên tục này được các nhà tâm lý gọi là quá trình mã hóa). Đây chính là một tiến trình nhận thức (cognitive process)." },
+            { id: 24, text: "<strong>Question 24.</strong> In which paragraph does the writer warn against an overgeneralisation?", options: ["A. Paragraph 3", "B. Paragraph 4", "C. Paragraph 2", "D. Paragraph 1"], correct: "B. Paragraph 4", exp: "Đoạn 4 mở đầu: 'It would be misleading, of course, to claim that handwriting is inherently superior or that all keyboards undermine learning.' (Sẽ là một sự quy chụp sai lầm nếu khẳng định viết tay vốn dĩ luôn luôn vượt trội hoặc mọi bàn phím đều hủy hoại việc học)." },
+
+            // CÁC CÂU BÀI DỊCH VỤ MÔI TRƯỜNG (25 - 34)
+            { id: 25, text: "<strong>Question 25.</strong> The word <strong>relinquished</strong> in paragraph 1 is closest in meaning to ______.", options: ["A. given up", "B. filled up", "C. made up", "D. ended up"], correct: "A. given up", exp: "Từ 'relinquish' có nghĩa là từ bỏ, buông bỏ hoặc nhượng lại quyền lợi, đồng nghĩa với cụm từ <strong>given up</strong>." },
+            { id: 26, text: "<strong>Question 26.</strong> According to paragraph 1, the costs of environmental services are ______.", options: ["A. minimal because these services are nearly labour-free", "B. existent even in the absence of human involvement", "C. included in the market value of natural resources", "D. determined by financial investment in natural resources"], correct: "B. existent even in the absence of human involvement", exp: "Dẫn chứng ngay câu mở đầu đoạn 1: 'Environmental services, even when they arise without any human labour, are by no means cost-free.' (Các dịch vụ sinh thái môi trường, ngay cả khi tự xuất hiện mà không cần sức lao động con người, hoàn toàn không phải là không có chi phí)." },
+            { id: 27, text: "<strong>Question 27.</strong> Which of the following is NOT implied in paragraph 2?", options: ["A. The strains on the ecosystem of the river imposed by recreational activities and power generation are similar.", "B. Intangible benefits also constitute the opportunity cost of the dam construction.", "C. The intrinsic value of the river is not confined to generating hydroelectricity only.", "D. It is impossible to exploit one stretch of river for both hydroelectric generation and white-water canoeing."], correct: "A. The strains on the ecosystem of the river imposed by recreational activities and power generation are similar.", exp: "Đoạn 2 phân tích về chi phí cơ hội của việc giữ dòng sông để chèo thuyền vượt thác so với việc xây đập thủy điện chứ không hề nói hay so sánh áp lực lên hệ sinh thái của hai hoạt động này giống nhau." },
+            { id: 28, text: "<strong>Question 28.</strong> Chọn vị trí thích hợp trong đoạn 3 cho câu sau: <em>'Such hidden costs only come to light when one stops to think about the roles nature itself is quietly playing.'</em>", options: ["A. Vị trí [IV]", "B. Vị trí [III]", "C. Vị trí [I]", "D. Vị trí [II]"], correct: "D. Vị trí [II]", exp: "Câu cần chèn nói về 'Such hidden costs' (những chi phí ẩn giấu như vậy). Đặt ở vị trí [II] là hoàn hảo vì ngay sau đó câu tiếp theo lấy ví dụ phân tích chi tiết chi phí ẩn của việc phá rừng: 'Clearing a forest... is paid for through losses in carbon storage, biological diversity...'" },
+            { id: 29, text: "<strong>Question 29.</strong> Which of the following best summarises paragraph 3?", options: ["A. Untouched and cultivated lands both produce benefits in the long term.", "B. Apparently harmless developments actually come at an underlying price.", "C. Economic benefits should never take precedence over forest and river preservation.", "D. Ecological preservation exerts negligible influence on economic development."], correct: "B. Apparently harmless developments actually come at an underlying price.", exp: "Tóm tắt ý đoạn 3: Nhiều quyết định thoạt nhìn có vẻ thúc đẩy tăng trưởng mà không tốn chi phí (cost-free), nhưng khi phân tích kỹ, chúng đều phải trả giá bằng các chi phí ẩn giấu của tự nhiên (underlying price)." },
+            { id: 30, text: "<strong>Question 30.</strong> The word <strong>they</strong> in paragraph 4 refers to ______.", options: ["A. services", "B. sides", "C. sacrifices", "D. policies"], correct: "D. policies", exp: "Xét mối liên kết ngữ pháp câu trước: '<strong>Policies</strong> considering this... are not against development. What <strong>they</strong> demand is...' Đại từ 'they' thay thế cho danh từ số nhiều làm chủ ngữ gần nhất trước đó là 'Policies'." },
+            { id: 31, text: "<strong>Question 31.</strong> What conclusion can be drawn from paragraph 4?", options: ["A. Putting a price on environmental services is aimed at slowing down economic projects.", "B. Both excessive caution and complete ignorance regarding environmental costs cause permanent damage.", "C. Due consideration for opportunity costs is crucial for the genuine success of development.", "D. Initiatives are required by law to deduct the hidden costs before claiming to have a positive return."], correct: "C. Due consideration for opportunity costs is crucial for the genuine success of development.", exp: "Đoạn kết luận chỉ ra sự phát triển kinh tế chân chính cần phải cân nhắc toàn diện chi phí thực sự của nó, cân nhắc những hy sinh vô hình của môi trường chứ không đơn thuần chỉ đo đếm lợi nhuận tài chính bề nổi." },
+            { id: 32, text: "<strong>Question 32.</strong> Which of the following is true according to the passage?", options: ["A. Assigning a specific price tag to a resource is a prerequisite for calculating opportunity costs.", "B. Keeping land intact is free of opportunity cost as there is no resource consumption.", "C. Cost-free resources can be put to alternative uses as long as this is legally permitted.", "D. The positive return of every economic development must be worth what is sacrificed."], correct: "D. The positive return of every economic development must be worth what is sacrificed.", exp: "Dẫn chứng ở đoạn 4 câu 3 và 4: 'What they demand is that development should be worth its true cost.' Nghĩa là lợi nhuận tích cực mang lại của mọi dự án phát triển kinh tế phải xứng đáng với những gì đã hy sinh." },
+            { id: 33, text: "<strong>Question 33.</strong> Which of the following can be inferred from the passage?", options: ["A. The scale of economic development inevitably suffers from strict regulations on environmental services.", "B. Decisions that overlook environmental opportunity costs risk overestimating the net gains they produce.", "C. The value of preserved environmental services far outweighs the benefits of industrial development.", "D. Projects are mandated to make up for the economic losses in return for environmental preservation."], correct: "B. Decisions that overlook environmental opportunity costs risk overestimating the net gains they produce.", exp: "Tác giả chỉ ra mối nguy hiểm nằm ở việc tính toán quá ít chi phí môi trường ('counting too little'). Từ đó suy ra các quyết định bỏ qua chi phí cơ hội môi trường sẽ có nguy cơ phóng đại, đánh giá quá cao lợi nhuận thực tế đạt được." },
+            { id: 34, text: "<strong>Question 34.</strong> Which of the following would be the best title for the passage?", options: ["A. Sustainable Development: A Pipe Dream", "B. Environment: A Tower of Strength", "C. Natural Preservation: Ushering in a New Era", "D. Development: Factoring in Sacrifices"], correct: "D. Development: Factoring in Sacrifices", exp: "Tiêu đề phù hợp nhất khái quát toàn bài: Phát triển kinh tế: Phải tính đến những yếu tố hy sinh, mất mát của môi trường (Factoring in Sacrifices)." },
+
+            // CÁC CÂU CHIẾN DỊCH XANH GREEN HANDS (35 - 40)
+            { id: 35, text: "<strong>Question 35.</strong> If everyone (35) ______ together, we will make a difference at our school.", options: ["A. work", "B. works", "C. worked", "D. have worked"], correct: "B. works", exp: "Câu điều kiện loại 1. Chủ ngữ 'Everyone' là đại từ bất định, động từ đi kèm ở hiện tại đơn bắt buộc chia số ít (thêm 's'/'es') -> works." },
+            { id: 36, text: "<strong>Question 36.</strong> The primary goal is to expand students’ (36) ______ of plastic pollution.", options: ["A. knowledge", "B. focus", "C. emphasis", "D. attention"], correct: "A. knowledge", exp: "Collocation quen thuộc: <strong>expand one's knowledge of something</strong> = mở rộng kiến thức, tăng cường sự am hiểu của ai đó về lĩnh vực gì." },
+            { id: 37, text: "<strong>Question 37.</strong> To achieve this, the school will have colour-coded bins (37) ______ in the schoolyard.", options: ["A. installing", "B. installed", "C. being installed", "D. install"], correct: "B. installed", exp: "Cấu trúc cầu khiến dạng bị động với động từ Have: <strong>Have + something + V3/V-ed</strong> (có cái gì được thực hiện bởi ai). Thùng rác được lắp đặt nên dùng tính từ bị động 'installed'." },
+            { id: 38, text: "<strong>Question 38.</strong> Also, waste-disposal workshops will be held to teach students to (38) ______ out plastics properly.", options: ["A. catch", "B. check", "C. sort", "D. fill"], correct: "C. sort", exp: "Cụm động từ (Phrasal Verb) chỉ hành động thu gom xử lý rác: <strong>sort out</strong> = phân loại một cách ngăn nắp, khoa học." },
+            { id: 39, text: "<strong>Question 39.</strong> We aim to (39) ______ sustainable habits through consistent daily activities.", options: ["A. produce", "B. promote", "C. protect", "D. provide"], correct: "B. promote", exp: "Sử dụng từ vựng hợp ngữ cảnh: <strong>promote habits</strong> = thúc đẩy, khuyến khích phát triển và lan tỏa rộng rãi các thói quen tốt bền vững." },
+            { id: 40, text: "<strong>Question 40.</strong> Your (40) ______ is essential for success. Don’t miss out – join hands with us today!", options: ["A. cooperatively", "B. cooperative", "C. cooperation", "D. cooperate"], correct: "C. cooperation", exp: "Đứng sau tính từ sở hữu 'Your' đóng vai trò chủ ngữ đứng trước động từ liên kết 'is' bắt buộc phải là một danh từ: <strong>cooperation</strong> (Sự hợp tác)." }
         ];
 
         let studentScore = 0;
-        let answeredCount = 0;
 
-        // Hàm xáo trộn đáp án ngẫu nhiên chuẩn thuật toán Fisher-Yates bài bản
-        function shuffleOptions(array) {
+        // Thuật toán đảo ngẫu nhiên vị trí đáp án Fisher-Yates chống học vẹt
+        function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [array[i], array[j]] = [array[j], array[i]];
@@ -712,116 +699,91 @@
             return array;
         }
 
-        // Render câu hỏi tự động ra giao diện bên phải
-        function renderQuiz() {
-            const area = document.getElementById('questions-area');
-            let nodesHtml = "";
+        // Tạo danh sách giao diện câu hỏi trắc nghiệm đồng bộ
+        function initializeQuiz() {
+            const container = document.getElementById('questions-container');
+            let contentHtml = "";
 
-            rawQuestions.forEach((q, idx) => {
-                if(q.type === 'abcd') {
-                    // Tiến hành shuffle danh sách đáp án phục vụ tính năng chống học vẹt
-                    let opts = [...q.options];
-                    shuffleOptions(opts);
+            examQuestions.forEach((q) => {
+                let optionsCopy = [...q.options];
+                shuffleArray(optionsCopy);
 
-                    nodesHtml += `
-                        <div class="question-card" id="q-box-${q.id}">
-                            <div class="question-header">${q.text}</div>
-                            <div class="options-list">
-                                ${opts.map(o => `
-                                    <button class="option-item" onclick="judgeABCD(this, '${o.replace(/'/g, "\\'")}', '${q.correct.replace(/'/g, "\\'")}', ${q.id})">${o}</button>
-                                `).join('')}
-                            </div>
-                            <div class="explanation-box" id="exp-box-${q.id}">
-                                <div class="exp-title">✨ GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
-                                <div>${q.exp}</div>
-                            </div>
+                contentHtml += `
+                    <div class="question-card" id="card-q-${q.id}">
+                        <div class="question-header">${q.text}</div>
+                        <div class="options-list">
+                            ${optionsCopy.map(option => `
+                                <button class="option-item" onclick="checkStudentAnswer(this, '${option.replace(/'/g, "\\'")}', '${q.correct.replace(/'/g, "\\'")}', ${q.id})">${option}</button>
+                            `).join('')}
                         </div>
-                    `;
-                } else if(q.type === 'binary') {
-                    nodesHtml += `
-                        <div class="question-card" id="q-box-${q.id}">
-                            <div class="question-header">${q.text}</div>
-                            <p>Bấm chọn vào dấu chấm lửng bên dưới để tương tác kiểm tra ngay đáp án gốc:</p>
-                            <span class="binary-placeholder" onclick="revealBinary(this, '${q.answer.replace(/'/g, "\\'")}', ${q.id})">...........</span>
-                            <div class="options-list" style="margin-top:10px; flex-direction:row; gap:10px;">
-                                ${q.options.map(o => `<span style="background:#F0F2F5; padding:5px 12px; border-radius:8px; font-size:0.9rem; font-weight:700;">${o}</span>`).join('')}
-                            </div>
+                        <div class="explanation-box" id="explanation-${q.id}">
+                            <div class="exp-title">🌟 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG ENGLISH:</div>
+                            <div>${q.exp}</div>
                         </div>
-                    `;
-                }
+                    </div>
+                `;
             });
 
-            // Thêm nút Nộp bài tổng kết hoành tráng ở cuối hàng danh sách câu hỏi
-            nodesHtml += `
+            contentHtml += `
                 <div class="submit-container">
-                    <button class="btn-submit-main" onclick="processEvaluation()">NỘP BÀI CHẤM ĐIỂM 🎉</button>
+                    <button class="btn-submit-main" onclick="calculateTotalFinalScore()">NỘP BÀI CHẤM ĐIỂM 🎉</button>
                 </div>
             `;
 
-            area.innerHTML = nodesHtml;
+            container.innerHTML = contentHtml;
         }
 
-        // Xử lý logic khi học sinh chọn câu hỏi ABCD
-        function judgeABCD(buttonEl, selectedOpt, correctOpt, qId) {
-            const card = document.getElementById(`q-box-${qId}`);
-            const siblingButtons = card.querySelectorAll('.option-item');
+        // Kiểm tra đáp án khi click chọn trực tiếp
+        function checkStudentAnswer(clickedButton, selectedVal, correctVal, questionId) {
+            const currentCard = document.getElementById(`card-q-${questionId}`);
+            const allButtons = currentCard.querySelectorAll('.option-item');
             
-            // Khóa không cho nhấn lại nhiều lần làm sai lệch kết quả
-            siblingButtons.forEach(btn => btn.disabled = true);
+            // Khóa nhấn chọn lại
+            allButtons.forEach(btn => btn.disabled = true);
 
-            const expBox = document.getElementById(`exp-box-${qId}`);
-            expBox.style.display = "block"; 
+            const targetExpBox = document.getElementById(`explanation-${questionId}`);
+            targetExpBox.style.display = "block";
 
-            if(selectedOpt.trim() === correctOpt.trim()) {
-                buttonEl.classList.add('correct');
+            if (selectedVal.trim() === correctVal.trim()) {
+                clickedButton.classList.add('correct');
                 playSnd('correct');
-                confetti({ particleCount: 40, spread: 40, origin: { y: 0.8 } });
+                confetti({ particleCount: 30, spread: 40, origin: { y: 0.85 } });
                 studentScore++;
             } else {
-                buttonEl.classList.add('wrong');
+                clickedButton.classList.add('wrong');
                 playSnd('wrong');
-                // Tự động tìm hiển thị luôn màu xanh cho đáp án đúng ngay lập tức để học sinh đối chiếu
-                siblingButtons.forEach(btn => {
-                    if(btn.innerText.trim() === correctOpt.trim()) {
+                // Tự động tìm và làm nổi bật đáp án đúng ngay cho học sinh thấy
+                allButtons.forEach(btn => {
+                    if (btn.innerText.trim() === correctVal.trim()) {
                         btn.classList.add('correct');
                     }
                 });
             }
-            answeredCount++;
         }
 
-        // Xử lý tương tác dạng True/False click vào dấu chấm lửng hiện đáp án trực tiếp
-        function revealBinary(element, correctAnswer, qId) {
-            if(element.classList.contains('revealed')) return;
-            element.innerText = correctAnswer;
-            element.classList.add('revealed');
-            playSnd('correct');
-            confetti({ particleCount: 20, spread: 30 });
-        }
-
-        // Logic tính toán thang điểm đưa ra lời khuyên động viên mang tính cá nhân hóa cao
-        function processEvaluation() {
-            // Dừng bộ đếm thời gian lại
-            if(isRunning) toggleTimer();
+        // Tính toán tổng điểm và hiển thị bảng khen thưởng cá nhân hóa
+        function calculateTotalFinalScore() {
+            if(isRunning) toggleTimer(); // Dừng đồng hồ
 
             const modal = document.getElementById('result-modal');
-            const scoreBox = document.getElementById('score-box');
-            const praiseBox = document.getElementById('praise-box');
+            const scoreDisplay = document.getElementById('score-box');
+            const praiseDisplay = document.getElementById('praise-box');
 
-            scoreBox.innerText = `${studentScore}/${rawQuestions.filter(x => x.type==='abcd').length}`;
+            const totalCount = examQuestions.length;
+            scoreDisplay.innerText = `${studentScore}/${totalCount}`;
             
-            let quote = "";
-            let ratio = studentScore / rawQuestions.filter(x => x.type==='abcd').length;
+            let message = "";
+            let percent = studentScore / totalCount;
 
-            if(ratio >= 0.9) {
-                quote = " Thật xuất sắc! Em đích thực là một thiên tài tiếng Anh! Ms Lê Hằng tự hào về em rất nhiều! Hãy tiếp tục phát huy nhé!";
-            } else if(ratio >= 0.6) {
-                quote = " Làm tốt lắm học trò ơi! Kỹ năng đọc hiểu của em rất khá. Đọc kỹ lại các câu sai để rút kinh nghiệm sâu sắc nha!";
+            if (percent >= 0.9) {
+                message = "Thiên tài đọc hiểu xuất sắc! Em đạt số điểm gần như tuyệt đối, Ms Lê Hằng rất tự hào về tinh thần học tập của em! 🎉";
+            } else if (percent >= 0.6) {
+                message = "Làm tốt lắm! Em đã nắm rất vững kiến thức và ngữ pháp cốt lõi của đề thi. Hãy rà soát lại các câu sai để hoàn thiện nhé! ✨";
             } else {
-                quote = " Cố lên nhé em yêu! Đừng nản lòng nha, tiếng Anh cần rèn luyện bền bỉ mỗi ngày. Hãy xem kỹ phần giải thích chi tiết của cô bên dưới để tiến bộ vượt bậc nhé!";
+                message = "Cố lên nhé học trò yêu quý! Đừng lo lắng, hãy đọc lại thật kỹ phần giải thích chi tiết màu xám bên dưới từng câu để tích lũy thêm mẹo làm bài.";
             }
 
-            praiseBox.innerText = quote;
+            praiseDisplay.innerText = message;
             modal.style.display = "flex";
             confetti({ particleCount: 150, spread: 80 });
         }
@@ -830,8 +792,8 @@
             document.getElementById('result-modal').style.display = "none";
         }
 
-        // Khởi chạy hệ thống quiz
-        renderQuiz();
+        // Tự động kích hoạt khi tải trang
+        initializeQuiz();
     </script>
 </body>
 </html>
